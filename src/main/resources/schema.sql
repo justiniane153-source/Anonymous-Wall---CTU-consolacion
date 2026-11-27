@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    student_id VARCHAR(50),
+    nickname VARCHAR(50),
+    department VARCHAR(100),
+    role VARCHAR(20) NOT NULL DEFAULT 'STUDENT',
+    approved BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE IF NOT EXISTS posts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    content TEXT NOT NULL,
+    author_alias VARCHAR(100),
+    category VARCHAR(50),
+    created_at TIMESTAMP,
+    approved BOOLEAN NOT NULL DEFAULT FALSE
+);

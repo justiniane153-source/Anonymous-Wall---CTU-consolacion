@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Approvals</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}" />
+</head>
+<body style="padding: 40px; font-family: 'Work Sans', sans-serif; background-color: #f8fafc;">
+    <div style="max-width: 950px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        <h2>Admin Management Panel</h2>
+        <p>Welcome back, <strong th:text="${adminName}">Admin</strong>!</p>
+                  
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <!-- Pending Account Requests -->
+        <h3>Pending Account Approvals</h3>
+        <div th:if="${#lists.isEmpty(pendingUsers)}" style="color: #64748b; font-style: italic; margin-top: 10px;">
+            No pending account requests right now.
+        </div>
+        
+        <table th:if="${!#lists.isEmpty(pendingUsers)}" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+            <thead>
+                <tr style="background: #f1f5f9; text-align: left;">
+                    <th style="padding: 10px; border-bottom: 2px solid #cbd5e1;">Username</th>
+                    <th style="padding: 10px; border-bottom: 2px solid #cbd5e1;">Email</th>
+                    <th style="padding: 10px; border-bottom: 2px solid #cbd5e1;">Assign Role & Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="user : ${pendingUsers}" style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 10px;" th:text="${user.username}">Username</td>
+                    <td style="padding: 10px;" th:text="${user.email}">Email</td>
+                    <td style="padding: 10px;">
+                        <!-- Form for Approving with Role Dropdown -->
+                        <form th:action="@{/admin/users/approve/{id}(id=${user.id})}" method="POST" style="display:inline-flex; gap: 6px; align-items: center;">
+                            <select name="role" style="padding: 5px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;">
+                                <option value="STUDENT">Student</option>
+                                <option value="FACULTY">Faculty</option>
+                                <option value="ADMIN">Admin</option>
+                            </select>
+                            <button type="submit" style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Approve</button>
+                        </form>
+
+                        <!-- Form for Canceling / Rejecting Account Request -->
+                        <form th:action="@{/admin/users/cancel/{id}(id=${user.id})}" method="POST" style="display:inline; margin-left: 4px;">
+                            <button type="submit" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Pending Post Requests -->
+        <h3 style="margin-top: 30px;">Pending Post Approvals</h3>
+        <div th:if="${#lists.isEmpty(pendingPosts)}" style="color: #64748b; font-style: italic; margin-top: 10px;">
+            No pending post requests right now.
+        </div>
+
+        <table th:if="${!#lists.isEmpty(pendingPosts)}" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+            <thead>
+                <tr style="background: #f1f5f9; text-align: left;">
+                    <th style="padding: 10px; border-bottom: 2px solid #cbd5e1;">Author</th>
+                    <th style="padding: 10px; border-bottom: 2px solid #cbd5e1;">Content</th>
+                    <th style="padding: 10px; border-bottom: 2px solid #cbd5e1;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="post : ${pendingPosts}" style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 10px;" th:text="${post.authorAlias}">Author</td>
+                    <td style="padding: 10px;" th:text="${post.content}">Content</td>
+                    <td style="padding: 10px;">
+                        <!-- Form for Accepting Post -->
+                        <form th:action="@{/admin/posts/approve/{id}(id=${post.id})}" method="POST" style="display:inline;">
+                            <button type="submit" style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Accept Post</button>
+                        </form>
+
+                        <!-- Form for Canceling / Rejecting Post Request -->
+                        <form th:action="@{/admin/posts/cancel/{id}(id=${post.id})}" method="POST" style="display:inline; margin-left: 4px;">
+                            <button type="submit" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 30px; display: flex; gap: 10px;">
+            <a th:href="@{/AW}" style="background: #1e3a5f; color: white; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600;">Go to Wall Feed</a>
+            <a th:href="@{/logout}" style="background: #fee2e2; color: #b91c1c; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600;">Log Out</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+:root {
+   --navy: #102d4d;
+   --navy-deep: #061d38;
+   --gold: #d6a52b;
+   --gold-soft: #fff6d9;
+   --cream: #fffaf1;
+   --ink: #24384d;
+   --muted: #738196;
+   --line: #e1e7ee;
+   --soft: #f6f8fb;
+   --shadow: 0 10px 30px rgba(16,45,77,.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: #edf2f7; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Work Sans", sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+}
+
+button, input, textarea, select { font: inherit; cursor: pointer; }
+
+.entry-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px 18px;
+    background: radial-gradient(circle at 15% 12%, rgba(214,165,43,.12), transparent 30%), #f1f4f7;
+}
+
+.entry-card, .entry-panel, .responsibility-modal {
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    border: 1px solid rgba(16,45,77,.09);
+    border-radius: 28px;
+    padding: 34px 30px 28px;
+    box-shadow: 0 22px 60px rgba(16,45,77,.12);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.entry-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 5px;
+    background: var(--gold);
+}
+
+.entry-panel h2, .responsibility-modal h2 {
+    margin: 0 0 10px 0;
+    color: var(--navy);
+    font: 700 1.6rem Fraunces, serif;
+    letter-spacing: -.02em;
+}
+
+.field-label {
+    display: block;
+    margin: 13px 0 5px;
+    color: #304963;
+    font-size: .69rem;
+    font-weight: 800;
+}
+
+.field {
+    width: 100%;
+    border: 1px solid #ccd8e4;
+    border-radius: 10px;
+    background: #fff;
+    color: #172033;
+    padding: 0 11px;
+    height: 45px;
+    font-size: .76rem;
+}
+
+.notice {
+    font-size: .68rem;
+    line-height: 1.55;
+    color: #617287;
+    background: #f5f8fb;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 11px;
+}
+
+.primary {
+    font-size: .72rem;
+    font-weight: 800;
+    min-height: 46px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--gold);
+    color: #102f4d;
+    padding: 0 15px;
+}
+
+.full { width: 100%; }
+
+.sheet-list { display: grid; gap: 7px; margin-top: 14px; }
+
+@media(max-width: 560px) {
+      .entry-card, .entry-panel { padding: 31px 21px 25px; border-radius: 24px; }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Posts - CTU Consolacion Anonymous Wall</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="ctu-light-theme">
+    <div class="layout-container">
+        <!-- Left Sidebar Navigation -->
+        <aside class="left-sidebar">
+            <div class="ctu-branding-header">
+                <img th:src="@{/css/logo.png}" alt="CTU Logo" class="app-logo">
+                <div class="ctu-portal-title">
+                    <span class="ctu-main-label">CTU CONSOLACION</span>
+                    <span class="ctu-sub-label">ANONYMOUS CAMPUS WALL</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a th:href="@{/AW}" class="nav-link"><span> </span> Home Feed</a>
+                <a th:href="@{/explore}" class="nav-link"><span> </span> Explore</a>
+                <a th:href="@{/saved}" class="nav-link active"><span> </span> Saved Posts</a>
+                <a th:href="@{/guidelines}" class="nav-link"><span> </span> Campus Policies</a>
+            </nav>
+            <div class="sidebar-post">
+                <a th:href="@{/post}" class="big-post-btn">Post Anonymously</a>
+            </div>
+            <div class="user-profile-preview">
+                <div class="ctu-avatar-badge">WJ</div>
+                <div class="user-info">
+                    <span class="user-name">Warren J.</span>
+                    <span class="user-handle">@ctu.edu.ph</span>
+                </div>
+            </div>
+        </aside>
+        <!-- Center Feed Column -->
+        <main class="center-feed">
+            <header class="feed-top-header">
+                <div class="explore-header-title">
+                    <h2>Saved Transmissions</h2>
+                    <p>Your personal bookmarked campus posts</p>
+                </div>
+            </header>
+            <article class="post-item">
+                <div class="post-avatar-col">
+                    <div class="ctu-avatar-badge">FI</div>
+                </div>
+                <div class="post-content-col">
+                    <div class="post-header-row">
+                        <span class="poster-name">Anonymous Peer</span>
+                        <span class="ctu-verified-badge">CTU STUDENT</span>
+                        <span class="post-timestamp">  1d</span>
+                    </div>
+                    <p class="post-text">Quick reminder for everyone working on web system architectures: make sure your application properties file points to the correct XAMPP port configuration before submitting your final archives.</p>
+                    <div class="post-actions-row">
+                        <span>  8</span>
+                        <span>  5</span>
+                        <span>  24</span>
+                        <span style="color: #d97706; font-weight: 700;">  Saved</span>
+                    </div>
+                </div>
+            </article>
+        </main>
+        <!-- Right Widgets Column -->
+        <aside class="right-sidebar">
+            <div class="ctu-card-highlight">
+                <h3>Private Bookmarks</h3>
+                <p>Only you can view the posts you have saved to this section. They remain fully anonymous.</p>
+                <span class="ctu-badge-tag">Encrypted View</span>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>

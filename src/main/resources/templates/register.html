@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Account - Anonymous Wall CTU Consolacion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/login.css}" />
+</head>
+<body>
+    <section class="entry-screen">
+      <div class="entry-panel">
+        <a th:href="@{/}" class="entry-back" style="display:inline-block; margin-bottom:15px; text-decoration:none; color:#28618d; font-weight:700;">&larr; Back</a>
+        <h2>Register CTU Account</h2>
+
+        <!-- Error Message Alert -->
+        <div th:if="${error}" style="background-color: #fee2e2; color: #b91c1c; padding: 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; border: 1px solid #fca5a5;" th:text="${error}"></div>
+
+        <form th:action="@{/register}" method="POST">
+           <label class="field-label" for="authName">Full Name</label>
+           <input id="authName" name="authName" class="field" placeholder="Warren Justiniane" required>                                                           
+
+           <label class="field-label" for="authEmail">Gmail Address</label>
+           <input id="authEmail" name="authEmail" class="field" type="email" placeholder="must be a valid Gmail address" required>                                   
+
+           <label class="field-label" for="authId">School / Student ID Number</label>
+           <input id="authId" name="authId" class="field" placeholder="ID Number" required>                                   
+
+           <label class="field-label" for="authPassword">Password</label>
+           <input id="authPassword" name="authPassword" class="field" type="password" placeholder="••••••••" required>                                   
+
+           <div style="margin: 16px 0;">
+               <a th:href="@{/guidelines}" style="font-size: 0.85rem; color: #1e3a5f; text-decoration: underline; font-weight: 500;">View community guidelines</a>
+           </div>
+
+           <button class="primary full" style="margin-top:15px" type="submit">Complete Registration</button>
+        </form>
+      </div>
+    </section>
+</body>
+</html>

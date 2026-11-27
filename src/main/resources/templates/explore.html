@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - CTU Consolacion Anonymous Wall</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="ctu-light-theme">
+    <div class="layout-container">
+        <!-- Left Sidebar Navigation -->
+        <aside class="left-sidebar">
+            <div class="ctu-branding-header">
+                <img th:src="@{/css/logo.png}" alt="CTU Logo" class="app-logo">
+                <div class="ctu-portal-title">
+                    <span class="ctu-main-label">CTU CONSOLACION</span>
+                    <span class="ctu-sub-label">ANONYMOUS CAMPUS WALL</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a th:href="@{/AW}" class="nav-link"><span> </span> Home Feed</a>
+                <a th:href="@{/explore}" class="nav-link active"><span> </span> Explore</a>
+                <a th:href="@{/saved}" class="nav-link"><span> </span> Saved Posts</a>
+                <a th:href="@{/guidelines}" class="nav-link"><span> </span> Campus Policies</a>
+            </nav>
+            <div class="sidebar-post">
+                <a th:href="@{/post}" class="big-post-btn">Post Anonymously</a>
+            </div>
+           <div class="user-profile-preview">
+                <div class="ctu-avatar-badge">WJ</div>
+                <div class="user-info">
+                    <span class="user-name">Warren J.</span>
+                    <span class="user-handle">@ctu.edu.ph</span>
+                </div>
+            </div>
+        </aside>
+        <!-- Center Feed Column -->
+        <main class="center-feed">
+            <header class="feed-top-header">
+                <div class="explore-header-title">
+                    <h2>Explore Campus Trends</h2>
+                    <p>Discover what's happening across all departments</p>
+                </div>
+            </header>
+            <div class="search-wrapper" style="padding: 16px;">
+                <input type="text" class="search-input" placeholder="Search hashtags, topics, or subjects...">
+            </div>
+            <div class="trend-container">
+                <div class="explore-trend-card">
+                    <span class="trend-cat">Trending in BSIT   1,240 posts</span>
+                    <h3>#CTUDBProjects</h3>
+                    <p>Discussions regarding MySQL local database setups, Spring Data JPA repositories, and backend routing.</p>
+                </div>
+                <div class="explore-trend-card">
+                    <span class="trend-cat">Campus Life   850 posts</span>
+                    <h3>Library Extension Hours</h3>
+                    <p>Updates on quiet study spaces and evening availability during midterm preparation week.</p>
+                </div>
+                <div class="explore-trend-card">
+                    <span class="trend-cat">Events   530 posts</span>
+                    <h3>Intramurals Kickoff</h3>
+                    <p>Schedules for inter-department basketball, volleyball, and cultural dance presentations.</p>
+                </div>
+            </div>
+        </main>
+        <!-- Right Widgets Column -->
+        <aside class="right-sidebar">
+            <div class="ctu-card-highlight">
+                <h3>Explore Guidelines</h3>
+                <p>Trending topics are aggregated automatically based on anonymous campus engagement and active student discussions.</p>
+                <span class="ctu-badge-tag">Secure Filter</span>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>
