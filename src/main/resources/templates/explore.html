@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body class="ctu-light-theme">
+<body class="ctu-light-theme" th:classappend="${session.loggedInUser != null ? 'role-' + #strings.toLowerCase(session.loggedInUser.role) : 'role-student'}">
     <div class="layout-container">
         <!-- Left Sidebar Navigation -->
         <aside class="left-sidebar">
@@ -27,14 +27,16 @@
             <div class="sidebar-post">
                 <a th:href="@{/post}" class="big-post-btn">Post Anonymously</a>
             </div>
-           <div class="user-profile-preview">
-                <div class="ctu-avatar-badge">WJ</div>
+            <!-- Interactive User Profile Preview / Modal Trigger -->
+            <div class="user-profile-preview" onclick="openProfileModal()" style="cursor: pointer;">
+                <div class="ctu-avatar-badge" th:text="${session.loggedInUser != null ? #strings.substring(session.loggedInUser.username,0,2).toUpperCase() : 'WJ'}">WJ</div>
                 <div class="user-info">
-                    <span class="user-name">Warren J.</span>
-                    <span class="user-handle">@ctu.edu.ph</span>
+                    <span class="user-name" th:text="${session.loggedInUser != null ? session.loggedInUser.username : 'User'}">User Name</span>
+                    <span class="user-handle" th:text="${session.loggedInUser != null ? '@' + #strings.toLowerCase(session.loggedInUser.role) : '@user'}">@role</span>
                 </div>
             </div>
         </aside>
+
         <!-- Center Feed Column -->
         <main class="center-feed">
             <header class="feed-top-header">
@@ -64,6 +66,7 @@
                 </div>
             </div>
         </main>
+
         <!-- Right Widgets Column -->
         <aside class="right-sidebar">
             <div class="ctu-card-highlight">
@@ -73,5 +76,8 @@
             </div>
         </aside>
     </div>
+
+    <!-- Profile Modal Connector -->
+    <div th:replace="~{fragments/profile-modal :: profileModal}"></div>
 </body>
 </html>
