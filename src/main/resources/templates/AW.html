@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body th:classappend="${session.loggedInUser != null ? 'role-' + #strings.toLowerCase(session.loggedInUser.role) : 'role-student'}">
+<body class="ctu-light-theme" th:classappend="${session.loggedInUser != null ? 'role-' + #strings.toLowerCase(session.loggedInUser.role) : 'role-student'}">
     <div class="layout-container">
         <!-- Left Sidebar Navigation -->
         <aside class="left-sidebar">
@@ -28,93 +28,15 @@
                 <a th:href="@{/post}" class="big-post-btn">Post Anonymously</a>
             </div>
             <!-- Interactive User Profile Preview / Modal Trigger -->
-             <div class="user-profile-preview" onclick="openProfileModal()" style="cursor: pointer;">
-                 <div class="ctu-avatar-badge" th:text="${session.loggedInUser != null ? #strings.substring(session.loggedInUser.username,0,2).toUpperCase() : 'WJ'}">WJ</div>
-                 <div class="user-info">
-                     <span class="user-name" th:text="${session.loggedInUser != null ? session.loggedInUser.username : 'User'}">User Name</span>
-                     <span class="user-handle" th:text="${session.loggedInUser != null ? '@' + #strings.toLowerCase(session.loggedInUser.role) : '@user'}">@role</span>
-                 </div>
-             </div>
-
-        <!-- Profile Popup Modal -->
-<div id="profileModal" class="profile-modal-overlay" style="display: none;">
-    <div class="profile-modal-content"
-         th:classappend="${session.loggedInUser != null ? (session.loggedInUser.role == 'STUDENT' ? 'role-student' : (session.loggedInUser.role == 'FACULTY' ? 'role-faculty' : 'role-admin')) : ''}">
-        
-        <div class="modal-header">
-            <h2>User Profile</h2>
-            <button type="button" class="close-btn" onclick="closeProfileModal()">&times;</button>
-        </div>
-
-        <form th:action="@{/profile/update}" method="post" th:object="${loggedInUser}">
-            <div class="profile-badge">
-                <span class="badge-role" th:text="${loggedInUser != null ? loggedInUser.role : ''}">ROLE</span>
+            <div class="user-profile-preview" onclick="openProfileModal()" style="cursor: pointer;">
+                <div class="ctu-avatar-badge" th:text="${session.loggedInUser != null ? #strings.substring(session.loggedInUser.username,0,2).toUpperCase() : 'WJ'}">WJ</div>
+                <div class="user-info">
+                    <span class="user-name" th:text="${session.loggedInUser != null ? session.loggedInUser.username : 'User'}">User Name</span>
+                    <span class="user-handle" th:text="${session.loggedInUser != null ? '@' + #strings.toLowerCase(session.loggedInUser.role) : '@user'}">@role</span>
+                </div>
             </div>
-
-            <!-- Full Name (Read-only / Cannot be changed) -->
-            <div class="form-group">
-                <label>Full Name / Username:</label>
-                <input type="text" th:field="*{username}" class="form-control" readonly />
-                <small class="text-muted">Name cannot be changed.</small>
-            </div>
-
-            <!-- Nickname (Editable) -->
-            <div class="form-group">
-                <label>Nickname:</label>
-                <input type="text" th:field="*{nickname}" class="form-control" placeholder="Enter your preferred nickname" />
-            </div>
-
-            <!-- School / Student ID (Read-only / Cannot be changed) -->
-            <div class="form-group">
-                <label>School ID / Username:</label>
-                <input type="text" th:field="*{studentId}" class="form-control" readonly />
-                <small class="text-muted">ID cannot be changed.</small>
-            </div>
-
-            <!-- Student Department (Read-only) -->
-            <div class="form-group" th:if="${session.loggedInUser != null && session.loggedInUser.role == 'STUDENT'}">
-                <label>Department / Institution:</label>
-                <input type="text" class="form-control" value="BSIT - CTU Consolacion" readonly />
-            </div>
-
-            <!-- Faculty Department (Editable) -->
-            <div class="form-group" th:if="${session.loggedInUser != null && session.loggedInUser.role == 'FACULTY'}">
-                <label>Faculty Department:</label>
-                <input type="text" name="department" th:value="${loggedInUser.department != null ? loggedInUser.department : 'College of Computer Studies - CTU Consolacion'}" class="form-control" />
-            </div>
-
-            <!-- Admin Privileges (Read-only) -->
-            <div class="form-group" th:if="${session.loggedInUser != null && session.loggedInUser.role == 'ADMIN'}">
-                <label>System Privileges:</label>
-                <input type="text" class="form-control" value="Full System Administrator" readonly />
-            </div>
-
-            <!-- Admin Dashboard Quick Link inside Profile Panel (Admin Only) -->
-            <div class="form-group" th:if="${session.loggedInUser != null && session.loggedInUser.role == 'ADMIN'}" style="margin-top: 15px;">
-                <a th:href="@{/admin/Dashboard}" class="btn-dashboard" style="display: block; text-align: center; background: #ff7f00; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold;">Admin Dashboard Panel</a>
-            </div>
-
-            <div class="modal-actions">
-                <button type="submit" class="btn-save">Save Changes</button>
-                <button type="button" class="btn-cancel" onclick="closeProfileModal()">Cancel</button>
-            </div>
-        </form>
-
-        <!-- Log Out Button moved inside the profile modal view container -->
-        <div class="profile-modal-footer" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; text-align: center;">
-    </div>
-</div>
-
-<script>
-    function openProfileModal() {
-        document.getElementById('profileModal').style.display = 'flex';
-    }
-    function closeProfileModal() {
-        document.getElementById('profileModal').style.display = 'none';
-    }
-</script>
-             </div>
         </aside>
+
         <!-- Center Feed Column -->
         <main class="center-feed">
             <header class="feed-top-header">
@@ -156,6 +78,7 @@
                 </div>
             </article>
         </main>
+
         <!-- Right Widgets Column -->
         <aside class="right-sidebar">
             <div class="search-wrapper">
@@ -181,28 +104,19 @@
             </div>
         </aside>
     </div>
-    <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        fetch('http://localhost:8080/api/posts')
-            .then(response => response.json())
-            .then(data => {
-                console.log("Fetched CTU transmissions:", data);
-            })
-            .catch(error => console.error('Error loading feed:', error));
-    });
 
-    function openProfileModal() {
-            document.getElementById('profileModal').style.display = 'flex';
-        }
-        function closeProfileModal() {
-            document.getElementById('profileModal').style.display = 'none';
-        }
-        window.onclick = function(event) {
-            const modal = document.getElementById('profileModal');
-            if (event.target === modal) {
-                modal.style.display = 'none';
-            }
-        }
+    <!-- Profile Modal Connector -->
+    <div th:replace="~{fragments/profile-modal :: profileModal}"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch('http://localhost:8080/api/posts')
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Fetched CTU transmissions:", data);
+                })
+                .catch(error => console.error('Error loading feed:', error));
+        });
     </script>
 </body>
 </html>
