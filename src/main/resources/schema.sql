@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS posts (
     id INT AUTO_INCREMENT PRIMARY KEY,
     content TEXT NOT NULL,
+    display_mode VARCHAR(20) NOT NULL DEFAULT 'ANONYMOUS',
     author_alias VARCHAR(100),
     category VARCHAR(50),
     created_at TIMESTAMP,

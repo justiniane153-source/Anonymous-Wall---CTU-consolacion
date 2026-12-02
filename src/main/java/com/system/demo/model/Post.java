@@ -13,6 +13,9 @@ public class Post {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
+    @Column(name = "display_mode", nullable = false)
+    private String displayMode = "ANONYMOUS";
+
     @Column(name = "author_alias")
     private String authorAlias;
 
@@ -27,6 +30,9 @@ public class Post {
     @PrePersist
     public void onCreate() {
         this.createdAt = LocalDateTime.now();
+        if (this.displayMode == null || this.displayMode.trim().isEmpty()) {
+            this.displayMode = "ANONYMOUS";
+        }
         if (this.authorAlias == null || this.authorAlias.trim().isEmpty()) {
             this.authorAlias = "Anonymous Scholar";
         }
@@ -41,6 +47,9 @@ public class Post {
 
     public String getContent() { return content; }
     public void setContent(String content) { this.content = content; }
+
+    public String getDisplayMode() { return displayMode; }
+    public void setDisplayMode(String displayMode) { this.displayMode = displayMode; }
 
     public String getAuthorAlias() { return authorAlias; }
     public void setAuthorAlias(String authorAlias) { this.authorAlias = authorAlias; }

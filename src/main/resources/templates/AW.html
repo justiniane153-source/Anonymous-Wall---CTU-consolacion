@@ -47,17 +47,27 @@
             </header>
             <div class="composer-box">
                 <div class="composer-top">
-                    <div class="ctu-avatar-badge">WJ</div>
-                    <textarea class="composer-input" placeholder="Share your thoughts anonymously within CTU Consolacion..." rows="2"></textarea>
+                    <div class="ctu-avatar-badge" id="quickComposerAvatar">AN</div>
+                    <textarea class="composer-input" placeholder="Share your thoughts within CTU Consolacion..." rows="2"></textarea>
                 </div>
                 <div class="composer-bottom">
                     <div class="composer-icons">
                         <span> </span><span>GIF</span><span> </span><span> </span>
                     </div>
-                    <button class="ctu-btn-primary">Post</button>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <select id="quickDisplayMode" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+                            <option value="ANONYMOUS" selected>Anonymous User</option>
+                            <option value="NICKNAME">Nickname</option>
+                            <option value="NAME">Full Name</option>
+                        </select>
+                        <button class="ctu-btn-primary" onclick="submitQuickPost()">Post</button>
+                    </div>
                 </div>
             </div>
             <div class="feed-divider"><span>140 verified campus transmissions</span></div>
+
+            <div id="dynamicPostsContainer"></div>
+
             <article class="post-item">
                 <div class="post-avatar-col">
                     <div class="ctu-avatar-badge">AS</div>
@@ -109,14 +119,68 @@
     <div th:replace="~{fragments/profile-modal :: profileModal}"></div>
 
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text || '';
+            return div.innerHTML;
+        }
+
+        function renderPosts(posts) {
+            const container = document.getElementById('dynamicPostsContainer');
+            if (!container || !Array.isArray(posts)) return;
+            container.innerHTML = posts.map(post => {
+                const authorLabel = post.authorAlias || 'Anonymous Scholar';
+                const initials = authorLabel.slice(0, 2).toUpperCase();
+                return `
+                    <article class="post-item">
+                        <div class="post-avatar-col">
+                            <div class="ctu-avatar-badge">${escapeHtml(initials)}</div>
+                        </div>
+                        <div class="post-content-col">
+                            <div class="post-header-row">
+                                <span class="poster-name">${escapeHtml(authorLabel)}</span>
+                                <span class="ctu-verified-badge">CTU STUDENT</span>
+                                <span class="post-timestamp">${escapeHtml(post.category || 'Academics')}</span>
+                            </div>
+                            <p class="post-text">${escapeHtml(post.content)}</p>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function submitQuickPost() {
+            const textarea = document.querySelector('.composer-input');
+            const displayMode = document.getElementById('quickDisplayMode').value;
+            const contentText = textarea.value.trim();
+            if (!contentText) return;
+
+            fetch('http://localhost:8080/api/AW', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ content: contentText, displayMode })
+            })
+            .then(response => {
+                if (response.ok) {
+                    textarea.value = '';
+                    loadPosts();
+                } else {
+                    alert('Failed to post.');
+                }
+            });
+        }
+
+        function loadPosts() {
             fetch('http://localhost:8080/api/posts')
                 .then(response => response.json())
                 .then(data => {
                     console.log("Fetched CTU transmissions:", data);
+                    renderPosts(data);
                 })
                 .catch(error => console.error('Error loading feed:', error));
-        });
+        }
+
+        document.addEventListener("DOMContentLoaded", loadPosts);
     </script>
 </body>
 </html>
