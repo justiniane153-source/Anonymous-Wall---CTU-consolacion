@@ -9,6 +9,7 @@
     <style>
       .tab-bar {
         display: flex;
+        flex-wrap: wrap;
         gap: 8px;
         border-bottom: 2px solid #e2e8f0;
         margin-bottom: 20px;
@@ -50,6 +51,14 @@
         background: #dc2626;
         color: #ffffff;
       }
+      .role-badge {
+        background: #dbeafe;
+        color: #1e40af;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
       .tab-panel {
         display: none;
       }
@@ -85,25 +94,50 @@
         <button
           type="button"
           class="tab-btn active"
-          onclick="openTab(event, 'users-tab')"
+          data-tab="users-tab"
+          onclick="openTabById('users-tab')"
         >
           Account Requests
-          <span class="badge" th:text="${#lists.size(pendingUsers)}">0</span>
+          <span
+            class="badge"
+            th:text="${pendingUsers != null ? #lists.size(pendingUsers) : 0}"
+            >0</span
+          >
         </button>
 
         <button
           type="button"
           class="tab-btn"
-          onclick="openTab(event, 'posts-tab')"
+          data-tab="approved-users-tab"
+          onclick="openTabById('approved-users-tab')"
+        >
+          Approved Users
+          <span
+            class="badge"
+            th:text="${approvedUsers != null ? #lists.size(approvedUsers) : 0}"
+            >0</span
+          >
+        </button>
+
+        <button
+          type="button"
+          class="tab-btn"
+          data-tab="posts-tab"
+          onclick="openTabById('posts-tab')"
         >
           Post Requests
-          <span class="badge" th:text="${#lists.size(pendingPosts)}">0</span>
+          <span
+            class="badge"
+            th:text="${pendingPosts != null ? #lists.size(pendingPosts) : 0}"
+            >0</span
+          >
         </button>
 
         <button
           type="button"
           class="tab-btn report-tab"
-          onclick="openTab(event, 'reports-tab')"
+          data-tab="reports-tab"
+          onclick="openTabById('reports-tab')"
         >
           Post Reports
           <span
@@ -118,14 +152,14 @@
       <div id="users-tab" class="tab-panel active">
         <h3>Pending Account Approvals</h3>
         <div
-          th:if="${#lists.isEmpty(pendingUsers)}"
+          th:if="${pendingUsers == null or #lists.isEmpty(pendingUsers)}"
           style="color: #64748b; font-style: italic; margin-top: 10px"
         >
           No pending account requests right now.
         </div>
 
         <table
-          th:if="${!#lists.isEmpty(pendingUsers)}"
+          th:if="${pendingUsers != null and !#lists.isEmpty(pendingUsers)}"
           style="width: 100%; border-collapse: collapse; margin-top: 15px"
         >
           <thead>
@@ -152,6 +186,7 @@
                 <form
                   th:action="@{/admin/users/approve/{id}(id=${user.id})}"
                   method="POST"
+                  onsubmit="sessionStorage.setItem('activeAdminTab', 'approved-users-tab')"
                   style="display: inline-flex; gap: 6px; align-items: center"
                 >
                   <select
@@ -209,18 +244,99 @@
         </table>
       </div>
 
-      <!-- TAB 2: Pending Post Requests -->
+      <!-- TAB 2: Approved Registered Users -->
+      <div id="approved-users-tab" class="tab-panel">
+        <h3>Approved Registered Users</h3>
+        <div
+          th:if="${approvedUsers == null or #lists.isEmpty(approvedUsers)}"
+          style="color: #64748b; font-style: italic; margin-top: 10px"
+        >
+          No approved users found yet.
+        </div>
+
+        <table
+          th:if="${approvedUsers != null and !#lists.isEmpty(approvedUsers)}"
+          style="width: 100%; border-collapse: collapse; margin-top: 15px"
+        >
+          <thead>
+            <tr style="background: #f1f5f9; text-align: left">
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
+                Username
+              </th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
+                Email
+              </th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
+                Student ID
+              </th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
+                Role
+              </th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
+                Action
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              th:each="user : ${approvedUsers}"
+              style="border-bottom: 1px solid #e2e8f0"
+            >
+              <td style="padding: 10px" th:text="${user.username}">Username</td>
+              <td style="padding: 10px" th:text="${user.email}">Email</td>
+              <td
+                style="padding: 10px"
+                th:text="${user.studentId != null ? user.studentId : '-'}"
+              >
+                -
+              </td>
+              <td style="padding: 10px">
+                <span
+                  class="role-badge"
+                  th:text="${user.role != null ? user.role : 'STUDENT'}"
+                  >STUDENT</span
+                >
+              </td>
+              <td style="padding: 10px">
+                <form
+                  th:action="@{/admin/users/revoke/{id}(id=${user.id})}"
+                  method="POST"
+                  onsubmit="sessionStorage.setItem('activeAdminTab', 'approved-users-tab')"
+                  style="display: inline"
+                >
+                  <button
+                    type="submit"
+                    style="
+                      background: #ef4444;
+                      color: white;
+                      border: none;
+                      padding: 6px 12px;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-weight: 600;
+                    "
+                  >
+                    Revoke Access
+                  </button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TAB 3: Pending Post Requests -->
       <div id="posts-tab" class="tab-panel">
         <h3>Pending Post Approvals</h3>
         <div
-          th:if="${#lists.isEmpty(pendingPosts)}"
+          th:if="${pendingPosts == null or #lists.isEmpty(pendingPosts)}"
           style="color: #64748b; font-style: italic; margin-top: 10px"
         >
           No pending post requests right now.
         </div>
 
         <table
-          th:if="${!#lists.isEmpty(pendingPosts)}"
+          th:if="${pendingPosts != null and !#lists.isEmpty(pendingPosts)}"
           style="width: 100%; border-collapse: collapse; margin-top: 15px"
         >
           <thead>
@@ -291,18 +407,18 @@
         </table>
       </div>
 
-      <!-- TAB 3: Post Reports -->
+      <!-- TAB 4: Post Reports -->
       <div id="reports-tab" class="tab-panel">
         <h3>Reported Posts</h3>
         <div
-          th:if="${#lists.isEmpty(reportedPosts)}"
+          th:if="${reportedPosts == null or #lists.isEmpty(reportedPosts)}"
           style="color: #64748b; font-style: italic; margin-top: 10px"
         >
           No reported posts to review right now.
         </div>
 
         <table
-          th:if="${!#lists.isEmpty(reportedPosts)}"
+          th:if="${reportedPosts != null and !#lists.isEmpty(reportedPosts)}"
           style="width: 100%; border-collapse: collapse; margin-top: 15px"
         >
           <thead>
@@ -344,7 +460,6 @@
                 </span>
               </td>
               <td style="padding: 10px">
-                <!-- Dismiss Report (Keep Post) -->
                 <form
                   th:action="@{/admin/reports/dismiss/{id}(id=${post.id})}"
                   method="POST"
@@ -366,7 +481,6 @@
                   </button>
                 </form>
 
-                <!-- Remove Reported Post -->
                 <form
                   th:action="@{/admin/reports/delete/{id}(id=${post.id})}"
                   method="POST"
@@ -423,35 +537,28 @@
     </div>
 
     <script>
-      function openTab(evt, tabId) {
-        // Hide all tab panels
+      function openTabById(tabId) {
         document.querySelectorAll(".tab-panel").forEach((panel) => {
           panel.classList.remove("active");
         });
 
-        // Remove active class from all buttons
         document.querySelectorAll(".tab-btn").forEach((btn) => {
           btn.classList.remove("active");
         });
 
-        // Show selected panel and highlight button
-        document.getElementById(tabId).classList.add("active");
-        evt.currentTarget.classList.add("active");
-
-        // Remember active tab across form submissions/reloads
-        sessionStorage.setItem("activeAdminTab", tabId);
+        const panel = document.getElementById(tabId);
+        const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+        if (panel && btn) {
+          panel.classList.add("active");
+          btn.classList.add("active");
+          sessionStorage.setItem("activeAdminTab", tabId);
+        }
       }
 
-      // Restore last open tab on page reload
       document.addEventListener("DOMContentLoaded", () => {
         const savedTab = sessionStorage.getItem("activeAdminTab");
         if (savedTab && document.getElementById(savedTab)) {
-          const targetBtn = document.querySelector(
-            `.tab-btn[onclick*="${savedTab}"]`
-          );
-          if (targetBtn) {
-            targetBtn.click();
-          }
+          openTabById(savedTab);
         }
       });
     </script>

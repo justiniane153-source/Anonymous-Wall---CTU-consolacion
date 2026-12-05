@@ -27,6 +27,7 @@ public class AdminController {
         }
         model.addAttribute("adminName", loggedInUser.getUsername());
         model.addAttribute("pendingUsers", userRepository.findByApprovedFalse());
+        model.addAttribute("approvedUsers", userRepository.findByApprovedTrue());
         model.addAttribute("pendingPosts", postRepository.findByApprovedFalse());
         return "Dashboard";
     }
@@ -39,14 +40,24 @@ public class AdminController {
             user.setRole(role); // Sets ADMIN, STUDENT, or FACULTY
             userRepository.save(user);
         });
-        return "redirect:/admin/Dashboard"; // FIXED
+        return "redirect:/admin/Dashboard";
+    }
+
+    // Revoke approval so user goes back to pending
+    @PostMapping("/users/revoke/{id}")
+    public String revokeUser(@PathVariable Long id) {
+        userRepository.findById(id).ifPresent(user -> {
+            user.setApproved(false);
+            userRepository.save(user);
+        });
+        return "redirect:/admin/Dashboard";
     }
 
     // Cancel / Delete user request
     @PostMapping("/users/cancel/{id}")
     public String cancelUser(@PathVariable Long id) {
         userRepository.findById(id).ifPresent(userRepository::delete);
-        return "redirect:/admin/Dashboard"; // FIXED
+        return "redirect:/admin/Dashboard";
     }
 
     // Approve post request
@@ -56,13 +67,13 @@ public class AdminController {
             post.setApproved(true);
             postRepository.save(post);
         });
-        return "redirect:/admin/Dashboard"; // FIXED
+        return "redirect:/admin/Dashboard";
     }
 
     // Cancel / Delete post request
     @PostMapping("/posts/cancel/{id}")
     public String cancelPost(@PathVariable Long id) {
         postRepository.findById(id).ifPresent(postRepository::delete);
-        return "redirect:/admin/Dashboard"; // FIXED
+        return "redirect:/admin/Dashboard";
     }
 }

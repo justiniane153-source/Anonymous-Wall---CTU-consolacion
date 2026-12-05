@@ -110,9 +110,26 @@
             </div>
             <span class="character-counter">280</span>
           </div>
+
+          <div
+            id="transmitStatusBanner"
+            style="
+              display: none;
+              margin-bottom: 14px;
+              padding: 12px 14px;
+              border-radius: 10px;
+              background: #fffbeb;
+              border: 1px solid #fde68a;
+              color: #92400e;
+              font-size: 0.88rem;
+              font-weight: 600;
+            "
+          ></div>
+
           <div class="composer-submit-row">
             <a th:href="@{/AW}" class="cancel-post-link">Cancel</a>
             <button
+              type="button"
               class="ctu-btn-primary"
               id="submitPostBtn"
               onclick="submitTransmission()"
@@ -146,6 +163,16 @@
       const currentUserNickname =
         /*[[${session.loggedInUser != null ? session.loggedInUser.nickname : ''}]]*/ "";
 
+      function showTransmitStatus(message, isError = false) {
+        const banner = document.getElementById("transmitStatusBanner");
+        if (!banner) return;
+        banner.textContent = message;
+        banner.style.display = "block";
+        banner.style.background = isError ? "#fef2f2" : "#fffbeb";
+        banner.style.borderColor = isError ? "#fecaca" : "#fde68a";
+        banner.style.color = isError ? "#b91c1c" : "#92400e";
+      }
+
       function updateIdentityPreview() {
         const mode = document.getElementById("displayModeSelect").value;
         const labelEl = document.getElementById("composerAuthorPreview");
@@ -166,12 +193,20 @@
       }
 
       function submitTransmission() {
-        const contentText = document.querySelector(
-          ".full-composer-input",
-        ).value;
-        const displayMode = document.getElementById("displayModeSelect").value;
+        const textarea = document.querySelector(".full-composer-input");
+        const displayModeEl = document.getElementById("displayModeSelect");
+        const btnEl = document.getElementById("submitPostBtn");
+        const contentText = textarea ? textarea.value.trim() : "";
+        const displayMode = displayModeEl ? displayModeEl.value : "ANONYMOUS";
 
-        fetch("http://localhost:8080/api/AW", {
+        if (!contentText) {
+          showTransmitStatus("Please enter your post content first.", true);
+          return;
+        }
+
+        if (btnEl) btnEl.disabled = true;
+
+        fetch("/api/AW", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -180,13 +215,27 @@
             content: contentText,
             displayMode: displayMode,
           }),
-        }).then((response) => {
-          if (response.ok) {
-            window.location.href = "/AW";
-          } else {
-            alert("Failed to transmit post.");
-          }
-        });
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Request failed with status " + response.status);
+            }
+            return response.json();
+          })
+          .then(() => {
+            showTransmitStatus(
+              "Post submitted — waiting for admin approval. Redirecting..."
+            );
+            window.location.href = "/AW?pending=1";
+          })
+          .catch((error) => {
+            console.error("Error transmitting post:", error);
+            if (btnEl) btnEl.disabled = false;
+            showTransmitStatus(
+              "Failed to transmit post. Check your connection and try again.",
+              true
+            );
+          });
       }
     </script>
   </body>

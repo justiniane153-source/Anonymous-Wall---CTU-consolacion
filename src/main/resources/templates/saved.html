@@ -19,7 +19,13 @@
       <!-- Left Sidebar Navigation -->
       <aside class="left-sidebar">
         <div class="ctu-branding-header">
-          <img th:src="@{/css/logo.png}" alt="CTU Logo" class="app-logo" />
+          <a
+            th:href="@{/AW}"
+            class="app-logo-link"
+            aria-label="Go to Home Feed"
+          >
+            <img th:src="@{/css/logo.png}" alt="CTU Logo" class="app-logo" />
+          </a>
           <div class="ctu-portal-title">
             <span class="ctu-main-label">CTU CONSOLACION</span>
             <span class="ctu-sub-label">ANONYMOUS CAMPUS WALL</span>

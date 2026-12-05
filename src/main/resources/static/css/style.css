@@ -21,40 +21,53 @@ body.ctu-light-theme {
 
 .layout-container {
   display: grid;
-  grid-template-columns: 275px minmax(0, 1fr) 350px; /* Changed middle column to 1fr for proper scaling */
+  grid-template-columns: 275px minmax(0, 1fr) 350px;
   max-width: 1280px;
   width: 100%;
   margin: 0 auto;
   gap: 24px;
   padding: 0 16px;
-
-  /* Left Sidebar */
-  .ctu-branding-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px 20px;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-  }
 }
+
+.ctu-branding-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
 .app-logo {
   width: 40px;
   height: 40px;
   object-fit: contain;
 }
+
+.app-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
 .ctu-portal-title {
   display: flex;
   flex-direction: column;
 }
+
 .ctu-main-label {
   font-size: 0.8rem;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: 0.05em;
 }
+
 .ctu-sub-label {
   font-size: 0.6rem;
   font-weight: 700;
@@ -69,11 +82,13 @@ body.ctu-light-theme {
   flex-direction: column;
   gap: 16px;
 }
+
 .nav-menu {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
+
 .nav-link {
   display: flex;
   align-items: center;
@@ -86,6 +101,7 @@ body.ctu-light-theme {
   font-weight: 600;
   transition: all 0.2s ease;
 }
+
 .nav-link:hover,
 .nav-link.active {
   background-color: rgba(217, 119, 6, 0.12);
@@ -106,6 +122,7 @@ body.ctu-light-theme {
   box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
   transition: opacity 0.2s;
 }
+
 .big-post-btn:hover {
   opacity: 0.9;
 }
@@ -121,7 +138,9 @@ body.ctu-light-theme {
   border-radius: 50%;
   font-size: 0.85rem;
   border: 2px solid #d97706;
+  flex-shrink: 0;
 }
+
 .user-profile-preview {
   display: flex;
   align-items: center;
@@ -131,16 +150,27 @@ body.ctu-light-theme {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 9999px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
 }
+
+.user-profile-preview:hover {
+  background-color: #f1f5f9;
+}
+
 .user-info {
   display: flex;
   flex-direction: column;
 }
+
 .user-name {
   font-weight: 700;
   font-size: 0.9rem;
   color: #0f172a;
 }
+
 .user-handle {
   font-size: 0.75rem;
   color: #64748b;
@@ -154,6 +184,7 @@ body.ctu-light-theme {
   min-height: 100vh;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
+
 .feed-top-header {
   position: sticky;
   top: 0;
@@ -162,20 +193,24 @@ body.ctu-light-theme {
   border-bottom: 1px solid #e2e8f0;
   z-index: 10;
 }
+
 .top-tabs {
   display: flex;
   justify-content: space-around;
   font-weight: 700;
   color: #64748b;
 }
+
 .tab-item {
   padding: 16px 0;
   position: relative;
   cursor: pointer;
 }
+
 .tab-item.active {
   color: #0f172a;
 }
+
 .tab-item.active::after {
   content: "";
   position: absolute;
@@ -192,10 +227,12 @@ body.ctu-light-theme {
   padding: 16px;
   border-bottom: 1px solid #e2e8f0;
 }
+
 .composer-top {
   display: flex;
   gap: 12px;
 }
+
 .composer-input {
   width: 100%;
   background: transparent;
@@ -206,9 +243,11 @@ body.ctu-light-theme {
   outline: none;
   padding-top: 8px;
 }
+
 .composer-input::placeholder {
   color: #94a3b8;
 }
+
 .composer-bottom {
   display: flex;
   justify-content: space-between;
@@ -216,6 +255,7 @@ body.ctu-light-theme {
   margin-top: 12px;
   padding-left: 52px;
 }
+
 .composer-icons {
   display: flex;
   gap: 16px;
@@ -234,6 +274,7 @@ body.ctu-light-theme {
   cursor: pointer;
   transition: opacity 0.2s;
 }
+
 .ctu-btn-primary:hover {
   opacity: 0.9;
 }
@@ -255,18 +296,22 @@ body.ctu-light-theme {
   gap: 12px;
   transition: background 0.15s;
 }
+
 .post-item:hover {
   background: #fafaf9;
 }
+
 .post-content-col {
   flex: 1;
 }
+
 .post-header-row {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
 }
+
 .poster-name {
   font-weight: 700;
   color: #0f172a;
@@ -281,15 +326,18 @@ body.ctu-light-theme {
   font-weight: 800;
   border: 1px solid #fde68a;
 }
+
 .post-timestamp {
   color: #64748b;
 }
+
 .post-text {
   font-size: 0.95rem;
   line-height: 1.5;
   color: #334155;
   margin: 8px 0 14px 0;
 }
+
 .post-actions-row {
   display: flex;
   justify-content: space-between;
@@ -297,10 +345,12 @@ body.ctu-light-theme {
   font-size: 0.85rem;
   max-width: 85%;
 }
+
 .post-actions-row span {
   cursor: pointer;
   transition: color 0.2s;
 }
+
 .post-actions-row span:hover {
   color: #d97706;
 }
@@ -316,6 +366,7 @@ body.ctu-light-theme {
   outline: none;
   margin-bottom: 16px;
 }
+
 .search-input::placeholder {
   color: #94a3b8;
 }
@@ -328,11 +379,13 @@ body.ctu-light-theme {
   margin-bottom: 16px;
   box-shadow: 0 4px 15px rgba(217, 119, 6, 0.06);
 }
+
 .ctu-card-highlight h3 {
   margin: 0 0 8px 0;
   font-size: 0.95rem;
   color: #b45309;
 }
+
 .ctu-card-highlight p {
   font-size: 0.85rem;
   line-height: 1.5;
@@ -358,24 +411,29 @@ body.ctu-light-theme {
   border: 1px solid #e2e8f0;
   margin-bottom: 16px;
 }
+
 .widget-card h3 {
   margin: 0 0 14px 0;
   font-size: 1rem;
   color: #0f172a;
 }
+
 .trend-block {
   margin-bottom: 14px;
 }
+
 .trend-cat {
   font-size: 0.75rem;
   color: #64748b;
 }
+
 .trend-title {
   font-weight: 700;
   font-size: 0.95rem;
   margin: 2px 0;
   color: #0f172a;
 }
+
 .trend-meta {
   font-size: 0.75rem;
   color: #64748b;
@@ -460,16 +518,7 @@ body.ctu-light-theme {
   color: #475569;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .layout-container {
-    grid-template-columns: 80px 1fr;
-  }
-  .right-sidebar {
-    display: none;
-  }
-}
-/* --- Additional Styles for Post Creation Page --- */
+/* Post Creation Page */
 .composer-page-box {
   padding: 24px;
 }
@@ -539,19 +588,7 @@ body.ctu-light-theme {
   color: #0f172a;
 }
 
-/* --- User Profile & Role Modal Styles --- */
-.user-profile-preview {
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    transform 0.1s ease;
-}
-
-.user-profile-preview:hover {
-  background-color: #f1f5f9;
-}
-
-/* Modal Overlay Background */
+/* User Profile & Role Modal Styles */
 .profile-modal-overlay {
   position: fixed;
   top: 0;
@@ -565,7 +602,6 @@ body.ctu-light-theme {
   z-index: 1000;
 }
 
-/* Base Modal Box */
 .profile-modal-content {
   width: 400px;
   padding: 25px;
@@ -586,45 +622,45 @@ body.ctu-light-theme {
   }
 }
 
-/* --- STUDENT PROFILE THEME (Clean Blue & White) --- */
 .profile-modal-content.role-student {
   background: #ffffff;
   color: #333;
   border-top: 6px solid #0056b3;
 }
+
 .profile-modal-content.role-student .badge-role {
   background: #e7f1ff;
   color: #0056b3;
 }
 
-/* --- FACULTY PROFILE THEME (Professional Emerald / Teal) --- */
 .profile-modal-content.role-faculty {
   background: #f4f9f6;
   color: #333;
   border-top: 6px solid #28a745;
 }
+
 .profile-modal-content.role-faculty .badge-role {
   background: #e2f9e9;
   color: #1e7e34;
 }
 
-/* --- ADMIN PROFILE THEME (Dark Executive / CTU Orange Accent) --- */
 .profile-modal-content.role-admin {
   background: #1a1a1a;
   color: #ffffff;
   border-top: 6px solid #ff7f00;
 }
+
 .profile-modal-content.role-admin .badge-role {
   background: #332200;
   color: #ff9933;
 }
+
 .profile-modal-content.role-admin .form-control {
   background: #2a2a2a;
   color: #ffffff;
   border: 1px solid #444;
 }
 
-/* Common Form & Layout Elements */
 .modal-header {
   display: flex;
   justify-content: space-between;
