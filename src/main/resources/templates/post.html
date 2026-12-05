@@ -1,131 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Create Post - CTU Consolacion Anonymous Wall</title>
-    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
-<body class="ctu-light-theme" th:classappend="${session.loggedInUser != null ? 'role-' + #strings.toLowerCase(session.loggedInUser.role) : 'role-student'}">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/mobileresponsive.css}" />
+  </head>
+  <body
+    class="ctu-light-theme"
+    th:classappend="${session.loggedInUser != null ? 'role-' + #strings.toLowerCase(session.loggedInUser.role) : 'role-student'}"
+  >
     <div class="layout-container">
-        <!-- Left Sidebar Navigation -->
-        <aside class="left-sidebar">
-            <div class="ctu-branding-header">
-                <img th:src="@{/css/logo.png}" alt="CTU Logo" class="app-logo">
-                <div class="ctu-portal-title">
-                    <span class="ctu-main-label">CTU CONSOLACION</span>
-                    <span class="ctu-sub-label">ANONYMOUS CAMPUS WALL</span>
-                </div>
-            </div>
-            <nav class="nav-menu">
-                <a th:href="@{/AW}" class="nav-link"><span> </span> Home Feed</a>
-                <a th:href="@{/explore}" class="nav-link"><span> </span> Explore</a>
-                <a th:href="@{/saved}" class="nav-link"><span> </span> Saved Posts</a>
-                <a th:href="@{/guidelines}" class="nav-link"><span> </span> Campus Policies</a>
-            </nav>
-            <div class="sidebar-post">
-                <a th:href="@{/post}" class="big-post-btn active-post-btn">Post Anonymously</a>
-            </div>
-            <!-- Interactive User Profile Preview / Modal Trigger -->
-            <div class="user-profile-preview" onclick="openProfileModal()" style="cursor: pointer;">
-                <div class="ctu-avatar-badge" th:text="${session.loggedInUser != null ? #strings.substring(session.loggedInUser.username,0,2).toUpperCase() : 'WJ'}">WJ</div>
-                <div class="user-info">
-                    <span class="user-name" th:text="${session.loggedInUser != null ? session.loggedInUser.username : 'User'}">User Name</span>
-                    <span class="user-handle" th:text="${session.loggedInUser != null ? '@' + #strings.toLowerCase(session.loggedInUser.role) : '@user'}">@role</span>
-                </div>
-            </div>
-        </aside>
+      <!-- Left Sidebar Navigation -->
+      <aside class="left-sidebar">
+        <div class="ctu-branding-header">
+          <img th:src="@{/css/logo.png}" alt="CTU Logo" class="app-logo" />
+          <div class="ctu-portal-title">
+            <span class="ctu-main-label">CTU CONSOLACION</span>
+            <span class="ctu-sub-label">ANONYMOUS CAMPUS WALL</span>
+          </div>
+        </div>
+        <nav class="nav-menu">
+          <a th:href="@{/AW}" class="nav-link"><span> </span> Home Feed</a>
+          <a th:href="@{/explore}" class="nav-link"><span> </span> Explore</a>
+          <a th:href="@{/saved}" class="nav-link"><span> </span> Saved Posts</a>
+          <a th:href="@{/guidelines}" class="nav-link"
+            ><span> </span> Campus Policies</a
+          >
+        </nav>
+        <div class="sidebar-post">
+          <a th:href="@{/post}" class="big-post-btn active-post-btn"
+            >Post Anonymously</a
+          >
+        </div>
+        <!-- Interactive User Profile Preview / Modal Trigger -->
+        <div
+          class="user-profile-preview"
+          onclick="openProfileModal()"
+          style="cursor: pointer"
+        >
+          <div
+            class="ctu-avatar-badge"
+            th:text="${session.loggedInUser != null ? #strings.substring(session.loggedInUser.username,0,2).toUpperCase() : 'WJ'}"
+          >
+            WJ
+          </div>
+          <div class="user-info">
+            <span
+              class="user-name"
+              th:text="${session.loggedInUser != null ? session.loggedInUser.username : 'User'}"
+              >User Name</span
+            >
+            <span
+              class="user-handle"
+              th:text="${session.loggedInUser != null ? '@' + #strings.toLowerCase(session.loggedInUser.role) : '@user'}"
+              >@role</span
+            >
+          </div>
+        </div>
+      </aside>
 
-        <!-- Center Post Creation Column -->
-        <main class="center-feed">
-            <header class="feed-top-header">
-                <div class="explore-header-title">
-                    <h2>Create Transmission</h2>
-                    <p>Choose whether to post as Anonymous User, Nickname, or Full Name</p>
-                </div>
-            </header>
-            <div class="composer-page-box">
-                <div class="composer-top-row">
-                    <div class="ctu-avatar-badge" id="composerAvatar">AN</div>
-                    <div class="poster-identity-tag">
-                        <span class="poster-name" id="composerAuthorPreview">Anonymous Scholar</span>
-                        <span class="ctu-verified-badge">CTU VERIFIED STUDENT</span>
-                    </div>
-                    <select id="displayModeSelect" onchange="updateIdentityPreview()" style="margin-left:auto;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;">
-                        <option value="ANONYMOUS" selected>Anonymous User</option>
-                        <option value="NICKNAME">Nickname</option>
-                        <option value="NAME">Full Name</option>
-                    </select>
-                </div>
-                <textarea class="full-composer-input" placeholder="What's happening in CTU Consolacion? Share updates, academic queries, or campus thoughts safely..." rows="6"></textarea>
-                <div class="composer-toolbar">
-                    <div class="composer-icons">
-                        <span>  Image</span><span>  Poll</span><span>  Location</span>
-                    </div>
-                    <span class="character-counter">280</span>
-                </div>
-                <div class="composer-submit-row">
-                    <a th:href="@{/AW}" class="cancel-post-link">Cancel</a>
-                    <button class="ctu-btn-primary" id="submitPostBtn" onclick="submitTransmission()">Transmit Anonymously</button>
-                </div>
+      <!-- Center Post Creation Column -->
+      <main class="center-feed">
+        <header class="feed-top-header">
+          <div class="explore-header-title">
+            <h2>Create Transmission</h2>
+            <p>
+              Choose whether to post as Anonymous User, Nickname, or Full Name
+            </p>
+          </div>
+        </header>
+        <div class="composer-page-box">
+          <div class="composer-top-row">
+            <div class="ctu-avatar-badge" id="composerAvatar">AN</div>
+            <div class="poster-identity-tag">
+              <span class="poster-name" id="composerAuthorPreview"
+                >Anonymous Scholar</span
+              >
+              <span class="ctu-verified-badge">CTU VERIFIED STUDENT</span>
             </div>
-        </main>
+            <select
+              id="displayModeSelect"
+              onchange="updateIdentityPreview()"
+              style="
+                margin-left: auto;
+                padding: 6px 10px;
+                border-radius: 8px;
+                border: 1px solid #cbd5e1;
+              "
+            >
+              <option value="ANONYMOUS" selected>Anonymous User</option>
+              <option value="NICKNAME">Nickname</option>
+              <option value="NAME">Full Name</option>
+            </select>
+          </div>
+          <textarea
+            class="full-composer-input"
+            placeholder="What's happening in CTU Consolacion? Share updates, academic queries, or campus thoughts safely..."
+            rows="6"
+          ></textarea>
+          <div class="composer-toolbar">
+            <div class="composer-icons">
+              <span> Image</span><span> Poll</span><span> Location</span>
+            </div>
+            <span class="character-counter">280</span>
+          </div>
+          <div class="composer-submit-row">
+            <a th:href="@{/AW}" class="cancel-post-link">Cancel</a>
+            <button
+              class="ctu-btn-primary"
+              id="submitPostBtn"
+              onclick="submitTransmission()"
+            >
+              Transmit Anonymously
+            </button>
+          </div>
+        </div>
+      </main>
 
-        <!-- Right Widgets Column -->
-        <aside class="right-sidebar">
-            <div class="ctu-card-highlight">
-                <h3>Posting Reminders</h3>
-                <p>Ensure your transmission adheres to campus guidelines. Keep discussions constructive, respectful, and helpful to fellow students.</p>
-                <span class="ctu-badge-tag">Secure & Encrypted</span>
-            </div>
-        </aside>
+      <!-- Right Widgets Column -->
+      <aside class="right-sidebar">
+        <div class="ctu-card-highlight">
+          <h3>Posting Reminders</h3>
+          <p>
+            Ensure your transmission adheres to campus guidelines. Keep
+            discussions constructive, respectful, and helpful to fellow
+            students.
+          </p>
+          <span class="ctu-badge-tag">Secure & Encrypted</span>
+        </div>
+      </aside>
     </div>
 
     <!-- Profile Modal Connector -->
     <div th:replace="~{fragments/profile-modal :: profileModal}"></div>
 
     <script th:inline="javascript">
-    const currentUserName = /*[[${session.loggedInUser != null ? session.loggedInUser.username : ''}]]*/ '';
-    const currentUserNickname = /*[[${session.loggedInUser != null ? session.loggedInUser.nickname : ''}]]*/ '';
+      const currentUserName =
+        /*[[${session.loggedInUser != null ? session.loggedInUser.username : ''}]]*/ "";
+      const currentUserNickname =
+        /*[[${session.loggedInUser != null ? session.loggedInUser.nickname : ''}]]*/ "";
 
-    function updateIdentityPreview() {
-        const mode = document.getElementById('displayModeSelect').value;
-        const labelEl = document.getElementById('composerAuthorPreview');
-        const avatarEl = document.getElementById('composerAvatar');
-        const btnEl = document.getElementById('submitPostBtn');
+      function updateIdentityPreview() {
+        const mode = document.getElementById("displayModeSelect").value;
+        const labelEl = document.getElementById("composerAuthorPreview");
+        const avatarEl = document.getElementById("composerAvatar");
+        const btnEl = document.getElementById("submitPostBtn");
 
-        let label = 'Anonymous Scholar';
-        if (mode === 'NAME' && currentUserName) {
-            label = currentUserName;
-        } else if (mode === 'NICKNAME' && currentUserNickname) {
-            label = currentUserNickname;
+        let label = "Anonymous Scholar";
+        if (mode === "NAME" && currentUserName) {
+          label = currentUserName;
+        } else if (mode === "NICKNAME" && currentUserNickname) {
+          label = currentUserNickname;
         }
 
         labelEl.textContent = label;
         avatarEl.textContent = label.slice(0, 2).toUpperCase();
-        btnEl.textContent = mode === 'ANONYMOUS' ? 'Transmit Anonymously' : 'Transmit Post';
-    }
+        btnEl.textContent =
+          mode === "ANONYMOUS" ? "Transmit Anonymously" : "Transmit Post";
+      }
 
-    function submitTransmission() {
-        const contentText = document.querySelector('.full-composer-input').value;
-        const displayMode = document.getElementById('displayModeSelect').value;
+      function submitTransmission() {
+        const contentText = document.querySelector(
+          ".full-composer-input",
+        ).value;
+        const displayMode = document.getElementById("displayModeSelect").value;
 
-        fetch('http://localhost:8080/api/AW', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ content: contentText, displayMode: displayMode })
-        })
-        .then(response => {
-            if (response.ok) {
-                window.location.href = '/AW';
-            } else {
-                alert('Failed to transmit post.');
-            }
+        fetch("http://localhost:8080/api/AW", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            content: contentText,
+            displayMode: displayMode,
+          }),
+        }).then((response) => {
+          if (response.ok) {
+            window.location.href = "/AW";
+          } else {
+            alert("Failed to transmit post.");
+          }
         });
-    }
+      }
     </script>
-</body>
+  </body>
 </html>

@@ -1,137 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home - CTU Consolacion Anonymous Wall</title>
-    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
-<body class="ctu-light-theme" th:classappend="${session.loggedInUser != null ? 'role-' + #strings.toLowerCase(session.loggedInUser.role) : 'role-student'}">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/mobileresponsive.css}" />
+  </head>
+  <body
+    class="ctu-light-theme"
+    th:classappend="${session.loggedInUser != null ? 'role-' + #strings.toLowerCase(session.loggedInUser.role) : 'role-student'}"
+  >
     <div class="layout-container">
-        <!-- Left Sidebar Navigation -->
-        <aside class="left-sidebar">
-            <div class="ctu-branding-header">
-                <img th:src="@{/css/logo.png}" alt="CTU Logo" class="app-logo">
-                <div class="ctu-portal-title">
-                    <span class="ctu-main-label">CTU CONSOLACION</span>
-                    <span class="ctu-sub-label">ANONYMOUS CAMPUS WALL</span>
-                </div>
-            </div>
-            <nav class="nav-menu">
-                <a th:href="@{/AW}" class="nav-link active"><span> </span> Home Feed</a>
-                <a th:href="@{/explore}" class="nav-link"><span> </span> Explore</a>
-                <a th:href="@{/saved}" class="nav-link"><span> </span> Saved Posts</a>
-                <a th:href="@{/guidelines}" class="nav-link"><span> </span> Campus Policies</a>
-            </nav>
-            <div class="sidebar-post">
-                <a th:href="@{/post}" class="big-post-btn">Post Anonymously</a>
-            </div>
-            <!-- Interactive User Profile Preview / Modal Trigger -->
-            <div class="user-profile-preview" onclick="openProfileModal()" style="cursor: pointer;">
-                <div class="ctu-avatar-badge" th:text="${session.loggedInUser != null ? #strings.substring(session.loggedInUser.username,0,2).toUpperCase() : 'WJ'}">WJ</div>
-                <div class="user-info">
-                    <span class="user-name" th:text="${session.loggedInUser != null ? session.loggedInUser.username : 'User'}">User Name</span>
-                    <span class="user-handle" th:text="${session.loggedInUser != null ? '@' + #strings.toLowerCase(session.loggedInUser.role) : '@user'}">@role</span>
-                </div>
-            </div>
-        </aside>
+      <!-- Left Sidebar Navigation -->
+      <aside class="left-sidebar">
+        <div class="ctu-branding-header">
+          <img th:src="@{/css/logo.png}" alt="CTU Logo" class="app-logo" />
+          <div class="ctu-portal-title">
+            <span class="ctu-main-label">CTU CONSOLACION</span>
+            <span class="ctu-sub-label">ANONYMOUS CAMPUS WALL</span>
+          </div>
+        </div>
+        <nav class="nav-menu">
+          <a th:href="@{/AW}" class="nav-link active"
+            ><span> </span> Home Feed</a
+          >
+          <a th:href="@{/explore}" class="nav-link"><span> </span> Explore</a>
+          <a th:href="@{/saved}" class="nav-link"><span> </span> Saved Posts</a>
+          <a th:href="@{/guidelines}" class="nav-link"
+            ><span> </span> Campus Policies</a
+          >
+        </nav>
+        <div class="sidebar-post">
+          <a th:href="@{/post}" class="big-post-btn">Post Anonymously</a>
+        </div>
+        <!-- Interactive User Profile Preview / Modal Trigger -->
+        <div
+          class="user-profile-preview"
+          onclick="openProfileModal()"
+          style="cursor: pointer"
+        >
+          <div
+            class="ctu-avatar-badge"
+            th:text="${session.loggedInUser != null ? #strings.substring(session.loggedInUser.username,0,2).toUpperCase() : 'WJ'}"
+          >
+            WJ
+          </div>
+          <div class="user-info">
+            <span
+              class="user-name"
+              th:text="${session.loggedInUser != null ? session.loggedInUser.username : 'User'}"
+              >User Name</span
+            >
+            <span
+              class="user-handle"
+              th:text="${session.loggedInUser != null ? '@' + #strings.toLowerCase(session.loggedInUser.role) : '@user'}"
+              >@role</span
+            >
+          </div>
+        </div>
+      </aside>
 
-        <!-- Center Feed Column -->
-        <main class="center-feed">
-            <header class="feed-top-header">
-                <div class="top-tabs">
-                    <span class="tab-item active">For You (CTU)</span>
-                    <span class="tab-item">Following</span>
-                </div>
-            </header>
-            <div class="composer-box">
-                <div class="composer-top">
-                    <div class="ctu-avatar-badge" id="quickComposerAvatar">AN</div>
-                    <textarea class="composer-input" placeholder="Share your thoughts within CTU Consolacion..." rows="2"></textarea>
-                </div>
-                <div class="composer-bottom">
-                    <div class="composer-icons">
-                        <span> </span><span>GIF</span><span> </span><span> </span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:8px;">
-                        <select id="quickDisplayMode" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;">
-                            <option value="ANONYMOUS" selected>Anonymous User</option>
-                            <option value="NICKNAME">Nickname</option>
-                            <option value="NAME">Full Name</option>
-                        </select>
-                        <button class="ctu-btn-primary" onclick="submitQuickPost()">Post</button>
-                    </div>
-                </div>
+      <!-- Center Feed Column -->
+      <main class="center-feed">
+        <header class="feed-top-header">
+          <div class="top-tabs">
+            <span class="tab-item active">For You (CTU)</span>
+            <span class="tab-item">Following</span>
+          </div>
+        </header>
+        <div class="composer-box">
+          <div class="composer-top">
+            <div class="ctu-avatar-badge" id="quickComposerAvatar">AN</div>
+            <textarea
+              class="composer-input"
+              placeholder="Share your thoughts within CTU Consolacion..."
+              rows="2"
+            ></textarea>
+          </div>
+          <div class="composer-bottom">
+            <div class="composer-icons">
+              <span> </span><span>GIF</span><span> </span><span> </span>
             </div>
-            <div class="feed-divider"><span>140 verified campus transmissions</span></div>
+            <div style="display: flex; align-items: center; gap: 8px">
+              <select
+                id="quickDisplayMode"
+                style="
+                  padding: 4px 8px;
+                  border-radius: 6px;
+                  border: 1px solid #cbd5e1;
+                "
+              >
+                <option value="ANONYMOUS" selected>Anonymous User</option>
+                <option value="NICKNAME">Nickname</option>
+                <option value="NAME">Full Name</option>
+              </select>
+              <button class="ctu-btn-primary" onclick="submitQuickPost()">
+                Post
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="feed-divider">
+          <span>140 verified campus transmissions</span>
+        </div>
 
-            <div id="dynamicPostsContainer"></div>
+        <div id="dynamicPostsContainer"></div>
 
-            <article class="post-item">
-                <div class="post-avatar-col">
-                    <div class="ctu-avatar-badge">AS</div>
-                </div>
-                <div class="post-content-col">
-                    <div class="post-header-row">
-                        <span class="poster-name">Anonymous Scholar</span>
-                        <span class="ctu-verified-badge">CTU STUDENT</span>
-                        <span class="post-timestamp">  2h</span>
-                    </div>
-                    <p class="post-text">Does anyone know if the IT laboratory servers are accessible this afternoon for our database systems project requirements? Need to check our MySQL local builds.</p>
-                    <div class="post-actions-row">
-                        <span>  3</span>
-                        <span>  2</span>
-                        <span>  12</span>
-                        <span>  Save</span>
-                    </div>
-                </div>
-            </article>
-        </main>
+        <article class="post-item">
+          <div class="post-avatar-col">
+            <div class="ctu-avatar-badge">AS</div>
+          </div>
+          <div class="post-content-col">
+            <div class="post-header-row">
+              <span class="poster-name">Anonymous Scholar</span>
+              <span class="ctu-verified-badge">CTU STUDENT</span>
+              <span class="post-timestamp"> 2h</span>
+            </div>
+            <p class="post-text">
+              Does anyone know if the IT laboratory servers are accessible this
+              afternoon for our database systems project requirements? Need to
+              check our MySQL local builds.
+            </p>
+            <div class="post-actions-row">
+              <span> 3</span>
+              <span> 2</span>
+              <span> 12</span>
+              <span> Save</span>
+            </div>
+          </div>
+        </article>
+      </main>
 
-        <!-- Right Widgets Column -->
-        <aside class="right-sidebar">
-            <div class="search-wrapper">
-                <input type="text" class="search-input" placeholder="Search CTU Wall...">
-            </div>
-            <div class="ctu-card-highlight">
-                <h3>CTU Portal Notice</h3>
-                <p>This network is strictly restricted to active Cebu Technological University Consolacion students and faculty.</p>
-                <span class="ctu-badge-tag">Official Channel</span>
-            </div>
-            <div class="widget-card">
-                <h3>Campus Trending</h3>
-                <div class="trend-block">
-                    <span class="trend-cat">Academics   Trending</span>
-                    <p class="trend-title">#CTUMidterms</p>
-                    <span class="trend-meta">1,133 posts</span>
-                </div>
-                <div class="trend-block">
-                    <span class="trend-cat">BSIT Department</span>
-                    <p class="trend-title">Spring Boot & MySQL</p>
-                    <span class="trend-meta">520 posts</span>
-                </div>
-            </div>
-        </aside>
+      <!-- Right Widgets Column -->
+      <aside class="right-sidebar">
+        <div class="search-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search CTU Wall..."
+          />
+        </div>
+        <div class="ctu-card-highlight">
+          <h3>CTU Portal Notice</h3>
+          <p>
+            This network is strictly restricted to active Cebu Technological
+            University Consolacion students and faculty.
+          </p>
+          <span class="ctu-badge-tag">Official Channel</span>
+        </div>
+        <div class="widget-card">
+          <h3>Campus Trending</h3>
+          <div class="trend-block">
+            <span class="trend-cat">Academics Trending</span>
+            <p class="trend-title">#CTUMidterms</p>
+            <span class="trend-meta">1,133 posts</span>
+          </div>
+          <div class="trend-block">
+            <span class="trend-cat">BSIT Department</span>
+            <p class="trend-title">Spring Boot & MySQL</p>
+            <span class="trend-meta">520 posts</span>
+          </div>
+        </div>
+      </aside>
     </div>
 
     <!-- Profile Modal Connector -->
     <div th:replace="~{fragments/profile-modal :: profileModal}"></div>
 
     <script>
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text || '';
-            return div.innerHTML;
-        }
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text || "";
+        return div.innerHTML;
+      }
 
-        function renderPosts(posts) {
-            const container = document.getElementById('dynamicPostsContainer');
-            if (!container || !Array.isArray(posts)) return;
-            container.innerHTML = posts.map(post => {
-                const authorLabel = post.authorAlias || 'Anonymous Scholar';
-                const initials = authorLabel.slice(0, 2).toUpperCase();
-                return `
+      function renderPosts(posts) {
+        const container = document.getElementById("dynamicPostsContainer");
+        if (!container || !Array.isArray(posts)) return;
+        container.innerHTML = posts
+          .map((post) => {
+            const authorLabel = post.authorAlias || "Anonymous Scholar";
+            const initials = authorLabel.slice(0, 2).toUpperCase();
+            return `
                     <article class="post-item">
                         <div class="post-avatar-col">
                             <div class="ctu-avatar-badge">${escapeHtml(initials)}</div>
@@ -140,47 +195,47 @@
                             <div class="post-header-row">
                                 <span class="poster-name">${escapeHtml(authorLabel)}</span>
                                 <span class="ctu-verified-badge">CTU STUDENT</span>
-                                <span class="post-timestamp">${escapeHtml(post.category || 'Academics')}</span>
+                                <span class="post-timestamp">${escapeHtml(post.category || "Academics")}</span>
                             </div>
                             <p class="post-text">${escapeHtml(post.content)}</p>
                         </div>
                     </article>
                 `;
-            }).join('');
-        }
+          })
+          .join("");
+      }
 
-        function submitQuickPost() {
-            const textarea = document.querySelector('.composer-input');
-            const displayMode = document.getElementById('quickDisplayMode').value;
-            const contentText = textarea.value.trim();
-            if (!contentText) return;
+      function submitQuickPost() {
+        const textarea = document.querySelector(".composer-input");
+        const displayMode = document.getElementById("quickDisplayMode").value;
+        const contentText = textarea.value.trim();
+        if (!contentText) return;
 
-            fetch('http://localhost:8080/api/AW', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ content: contentText, displayMode })
-            })
-            .then(response => {
-                if (response.ok) {
-                    textarea.value = '';
-                    loadPosts();
-                } else {
-                    alert('Failed to post.');
-                }
-            });
-        }
+        fetch("http://localhost:8080/api/AW", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: contentText, displayMode }),
+        }).then((response) => {
+          if (response.ok) {
+            textarea.value = "";
+            loadPosts();
+          } else {
+            alert("Failed to post.");
+          }
+        });
+      }
 
-        function loadPosts() {
-            fetch('http://localhost:8080/api/posts')
-                .then(response => response.json())
-                .then(data => {
-                    console.log("Fetched CTU transmissions:", data);
-                    renderPosts(data);
-                })
-                .catch(error => console.error('Error loading feed:', error));
-        }
+      function loadPosts() {
+        fetch("http://localhost:8080/api/posts")
+          .then((response) => response.json())
+          .then((data) => {
+            console.log("Fetched CTU transmissions:", data);
+            renderPosts(data);
+          })
+          .catch((error) => console.error("Error loading feed:", error));
+      }
 
-        document.addEventListener("DOMContentLoaded", loadPosts);
+      document.addEventListener("DOMContentLoaded", loadPosts);
     </script>
-</body>
+  </body>
 </html>
