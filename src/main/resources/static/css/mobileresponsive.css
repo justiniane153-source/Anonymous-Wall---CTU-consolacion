@@ -1,267 +1,75 @@
-/* Mobile & Tablet Responsive Overrides for CTU Anonymous Wall */
-
-@media (max-width: 1024px) {
-  .layout-container {
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 14px;
-    padding: 0 10px;
-  }
-
-  .right-sidebar {
-    display: none;
-  }
-
-  .ctu-branding-header {
-    justify-content: center;
-    padding: 10px 8px;
-  }
-
-  .ctu-portal-title {
-    display: none;
-  }
-
-  .nav-link {
-    justify-content: center;
-    padding: 12px;
-    font-size: 0.85rem;
-    gap: 0;
-  }
-
-  .big-post-btn {
-    font-size: 0.75rem;
-    padding: 12px 6px;
-  }
-
-  .user-profile-preview {
-    justify-content: center;
-    padding: 8px;
-    border-radius: 16px;
-  }
-
-  .user-info {
-    display: none;
-  }
+@media (max-width:1024px){
+.layout-container{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:0 10px}
+.right-sidebar{display:none}
+.ctu-branding-header{justify-content:center;padding:10px 8px}
+.ctu-portal-title{display:none}
+.nav-link{justify-content:center;padding:12px;font-size:.85rem;gap:0}
+.big-post-btn{font-size:.75rem;padding:12px 6px}
+.user-profile-preview{justify-content:center;padding:8px;border-radius:16px}
+.user-info{display:none}
 }
-
-@media (max-width: 680px) {
-  html,
-  body {
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-
-  body.ctu-light-theme {
-    display: block;
-    padding-bottom: 84px;
-  }
-
-  .layout-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding: 0;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  /* Sticky top header bar */
-  .left-sidebar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    padding: 0;
-    gap: 0;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-  }
-
-  .ctu-branding-header {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-    width: 100%;
-    padding: 10px 14px;
-    background: #ffffff;
-    border-radius: 0;
-    border-bottom: none;
-  }
-
-  .ctu-portal-title {
-    display: flex;
-  }
-
-  .big-post-btn,
-  .user-profile-preview {
-    display: none;
-  }
-
-  /* Fixed bottom navigation bar */
-  .nav-menu {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 30;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid #e2e8f0;
-  }
-
-  .nav-link {
-    flex: 1;
-    min-width: 0;
-    min-height: 44px;
-    flex-direction: column;
-    gap: 2px;
-    padding: 6px 4px;
-    border-radius: 10px;
-    font-size: 0.68rem;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* Feed & subpages */
-  .center-feed {
-    width: 100%;
-    border-left: none;
-    border-right: none;
-    min-height: auto;
-    box-shadow: none;
-  }
-
-  .explore-header-title {
-    padding: 14px;
-  }
-
-  .explore-header-title h2 {
-    font-size: 1.1rem;
-  }
-
-  .trend-container,
-  .guidelines-container {
-    padding: 12px;
-  }
-
-  .feed-divider {
-    padding: 10px 12px;
-    font-size: 0.76rem;
-  }
-
-  /* Composer & Post items */
-  .composer-box {
-    padding: 12px;
-  }
-
-  .composer-input,
-  .full-composer-input {
-    font-size: 16px; /* Prevents iOS Safari zoom on input focus */
-  }
-
-  .composer-bottom {
-    padding-left: 0;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .composer-icons {
-    gap: 10px;
-    font-size: 0.85rem;
-  }
-
-  .composer-page-box {
-    padding: 14px;
-  }
-
-  .composer-top-row {
-    flex-wrap: wrap;
-  }
-
-  .composer-top-row select {
-    margin-left: 0 !important;
-    width: 100%;
-    min-height: 40px;
-  }
-
-  .composer-submit-row {
-    justify-content: stretch;
-    gap: 10px;
-  }
-
-  .composer-submit-row .ctu-btn-primary {
-    flex: 1;
-    min-height: 44px;
-  }
-
-  .post-item {
-    padding: 12px;
-    gap: 10px;
-  }
-
-  .post-content-col {
-    min-width: 0;
-  }
-
-  .post-header-row {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .post-text {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  .post-actions-row {
-    max-width: 100%;
-  }
-
-  /* Auth / Entry / Guidelines screens */
-  .entry-card,
-  .entry-panel {
-    padding: 26px 18px 22px;
-    border-radius: 20px;
-  }
-
-  .field {
-    font-size: 16px; /* Prevents iOS Safari zoom on form inputs */
-  }
-
-  /* Admin Dashboard & Profile Modal */
-  .table-scroll {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .tab-bar {
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-  }
-
-  .profile-modal-content {
-    width: calc(100% - 24px);
-    max-width: 400px;
-    max-height: 90dvh;
-    overflow-y: auto;
-    padding: 18px;
-  }
-
-  .modal-actions {
-    flex-direction: column-reverse;
-  }
-
-  .btn-save,
-  .btn-cancel {
-    width: 100%;
-    min-height: 42px;
-  }
+.admin-shell{max-width:950px;margin:0 auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.admin-footer-actions{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+.quick-composer-meta{display:flex;align-items:center;gap:8px}
+.search-pad{padding:16px}
+.mobile-drawer-btn{display:none;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px 11px;font-size:1.1rem;color:#0f172a;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.12)}
+.mobile-drawer-backdrop{display:none}
+@media (max-width:680px){
+html,body{max-width:100%;overflow-x:hidden}
+body.ctu-light-theme{display:block;padding-bottom:24px}
+.layout-container{display:flex;flex-direction:column;gap:12px;padding:12px 12px 0;width:100%;max-width:100%}
+.mobile-drawer-btn{display:inline-flex;align-items:center;justify-content:center;position:fixed;top:16px;left:12px;z-index:45;min-width:38px;min-height:38px;opacity:1;transform:translate(0,0);transition:opacity .2s ease,transform .2s ease,left .22s ease}
+.mobile-drawer-btn.scroll-hidden{opacity:0;transform:translate(-140%,0);pointer-events:none}
+body:has(.left-sidebar.drawer-open) .mobile-drawer-btn{left:calc(min(285px,82vw) - 52px);top:14px;box-shadow:none;background:#f8fafc}
+.ctu-branding-header{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding:12px 14px 12px 54px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 4px 14px rgba(15,23,42,.04);position:relative;z-index:30}
+.ctu-portal-title{display:flex}
+.left-sidebar{position:static;padding:0;gap:0;background:transparent;border:none}
+.left-sidebar .nav-menu,.left-sidebar .sidebar-post,.left-sidebar .user-profile-preview{position:fixed;left:0;width:min(285px,82vw);z-index:40;background:#fff;border-right:1px solid #e2e8f0;transform:translateX(-100%);transition:transform .22s ease;display:flex;box-sizing:border-box}
+.left-sidebar .nav-menu{top:0;bottom:136px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:64px 14px 12px;overflow-y:auto;box-shadow:8px 0 24px rgba(15,23,42,.12)}
+.left-sidebar .nav-link{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 16px;border-radius:9999px;font-size:1rem;text-align:left;white-space:normal;overflow:visible}
+.left-sidebar .sidebar-post{top:auto;bottom:76px;height:60px;align-items:center;padding:6px 14px;box-shadow:8px 0 24px rgba(15,23,42,.12)}
+.left-sidebar .big-post-btn{display:block;width:100%;padding:12px 16px;font-size:.95rem;text-align:center}
+.left-sidebar .user-profile-preview{top:auto;bottom:0;height:76px;padding:10px 14px;align-items:center;gap:10px;border-radius:0;border-top:1px solid #f1f5f9;box-shadow:8px 0 24px rgba(15,23,42,.12)}
+.left-sidebar .user-info{display:flex;flex-direction:column;min-width:0}
+.left-sidebar.drawer-open .nav-menu,.left-sidebar.drawer-open .sidebar-post,.left-sidebar.drawer-open .user-profile-preview{transform:translateX(0)}
+.mobile-drawer-backdrop.active{display:block;position:fixed;inset:0;z-index:35;background:rgba(15,23,42,.45)}
+.center-feed{width:100%;border:1px solid #e2e8f0;border-radius:16px;min-height:auto;box-shadow:0 4px 14px rgba(15,23,42,.03);overflow:hidden}
+.explore-header-title{padding:14px}
+.explore-header-title h2{font-size:1.1rem}
+.trend-container,.guidelines-container{padding:12px}
+.feed-divider{padding:10px 12px;font-size:.76rem}
+.composer-box{padding:12px}
+.composer-input,.full-composer-input{font-size:16px}
+.composer-bottom{padding-left:0;flex-wrap:wrap;gap:10px}
+.composer-icons{gap:10px;font-size:.85rem}
+.composer-page-box{padding:14px}
+.composer-top-row{flex-wrap:wrap}
+.composer-top-row select{margin-left:0!important;width:100%;min-height:40px}
+.composer-submit-row{justify-content:stretch;gap:10px}
+.composer-submit-row .ctu-btn-primary{flex:1;min-height:44px}
+.post-item{padding:12px;gap:10px}
+.post-content-col{min-width:0}
+.post-header-row{flex-wrap:wrap;gap:6px}
+.post-text{overflow-wrap:anywhere;word-break:break-word}
+.post-actions-row{max-width:100%}
+.entry-screen{padding:16px 12px}
+.entry-card,.entry-panel{width:100%;max-width:440px;padding:26px 18px 22px;border-radius:20px}
+.field{font-size:16px}
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-scroll table{min-width:560px}
+.table-scroll th,.table-scroll td{padding:8px!important;font-size:.85rem;white-space:nowrap}
+.table-scroll td:nth-child(2){white-space:normal;min-width:160px;overflow-wrap:anywhere}
+.tab-bar{overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.tab-btn{padding:10px 12px;font-size:.85rem;flex-shrink:0}
+.admin-body{padding:16px 12px 84px!important}
+.admin-shell{padding:18px 14px!important;border-radius:10px}
+.admin-shell h2{font-size:1.25rem}
+.admin-shell h3{font-size:1.05rem}
+.admin-footer-actions{flex-direction:column}
+.admin-footer-actions a{text-align:center;width:100%}
+.quick-composer-meta{width:100%;justify-content:space-between;flex-wrap:wrap}
+.quick-composer-meta select{flex:1;min-width:130px;min-height:40px}
+.profile-modal-content{width:calc(100% - 24px);max-width:400px;max-height:90dvh;overflow-y:auto;padding:18px}
+.modal-actions{flex-direction:column-reverse}
+.btn-save,.btn-cancel{width:100%;min-height:42px}
 }

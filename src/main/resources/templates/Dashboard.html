@@ -1,240 +1,124 @@
 <!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin Dashboard - Approvals</title>
-    <link rel="stylesheet" th:href="@{/css/login.css}" />
-    <link rel="stylesheet" th:href="@{/css/mobileresponsive.css}" />
-    <style>
-      .tab-bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        border-bottom: 2px solid #e2e8f0;
-        margin-bottom: 20px;
-      }
-      .tab-btn {
-        background: transparent;
-        border: none;
-        padding: 12px 18px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: #64748b;
-        cursor: pointer;
-        border-bottom: 3px solid transparent;
-        margin-bottom: -2px;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        transition: all 0.2s ease;
-      }
-      .tab-btn:hover {
-        color: #1e3a5f;
-      }
-      .tab-btn.active {
-        color: #1e3a5f;
-        border-bottom-color: #1e3a5f;
-      }
-      .badge {
-        background: #e2e8f0;
-        color: #334155;
-        font-size: 0.75rem;
-        padding: 2px 8px;
-        border-radius: 999px;
-      }
-      .tab-btn.active .badge {
-        background: #1e3a5f;
-        color: #ffffff;
-      }
-      .tab-btn.report-tab.active .badge {
-        background: #dc2626;
-        color: #ffffff;
-      }
-      .role-badge {
-        background: #dbeafe;
-        color: #1e40af;
-        padding: 3px 8px;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 600;
-      }
-      .tab-panel {
-        display: none;
-      }
-      .tab-panel.active {
-        display: block;
-      }
-    </style>
-  </head>
-  <body
-    style="
-      padding: 40px;
-      font-family: &quot;Work Sans&quot;, sans-serif;
-      background-color: #f8fafc;
-    "
-  >
-    <div
-      style="
-        max-width: 950px;
-        margin: 0 auto;
-        background: #fff;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      "
-    >
-      <h2>Admin Management Panel</h2>
-      <p>Welcome back, <strong th:text="${adminName}">Admin</strong>!</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Approvals</title>
+  <link rel="stylesheet" th:href="@{/css/login.css}" />
+  <link rel="stylesheet" th:href="@{/css/mobileresponsive.css}" />
+  <style>
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover,
+    .tab-btn.active {
+      color: #1e3a5f;
+    }
+    .tab-btn.active {
+      border-bottom-color: #1e3a5f;
+    }
+    .badge {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tab-btn.active .badge {
+      background: #1e3a5f;
+      color: #ffffff;
+    }
+    .tab-btn.report-tab.active .badge {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .role-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="admin-body" style="padding: 40px; font-family: 'Work Sans', sans-serif; background-color: #f8fafc">
+  <div class="admin-shell">
+    <h2>Admin Management Panel</h2>
+    <p>Welcome back, <strong th:text="${adminName}">Admin</strong>!</p>
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee" />
 
-      <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee" />
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" data-tab="users-tab" onclick="openTabById('users-tab')">
+        Account Requests <span class="badge" th:text="${pendingUsers != null ? #lists.size(pendingUsers) : 0}">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="approved-users-tab" onclick="openTabById('approved-users-tab')">
+        Approved Users <span class="badge" th:text="${approvedUsers != null ? #lists.size(approvedUsers) : 0}">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="posts-tab" onclick="openTabById('posts-tab')">
+        Post Requests <span class="badge" th:text="${pendingPosts != null ? #lists.size(pendingPosts) : 0}">0</span>
+      </button>
+      <button type="button" class="tab-btn report-tab" data-tab="reports-tab" onclick="openTabById('reports-tab')">
+        Post Reports <span class="badge" th:text="${reportedPosts != null ? #lists.size(reportedPosts) : 0}">0</span>
+      </button>
+    </div>
 
-      <!-- Clickable Tab Navigation -->
-      <div class="tab-bar">
-        <button
-          type="button"
-          class="tab-btn active"
-          data-tab="users-tab"
-          onclick="openTabById('users-tab')"
-        >
-          Account Requests
-          <span
-            class="badge"
-            th:text="${pendingUsers != null ? #lists.size(pendingUsers) : 0}"
-            >0</span
-          >
-        </button>
-
-        <button
-          type="button"
-          class="tab-btn"
-          data-tab="approved-users-tab"
-          onclick="openTabById('approved-users-tab')"
-        >
-          Approved Users
-          <span
-            class="badge"
-            th:text="${approvedUsers != null ? #lists.size(approvedUsers) : 0}"
-            >0</span
-          >
-        </button>
-
-        <button
-          type="button"
-          class="tab-btn"
-          data-tab="posts-tab"
-          onclick="openTabById('posts-tab')"
-        >
-          Post Requests
-          <span
-            class="badge"
-            th:text="${pendingPosts != null ? #lists.size(pendingPosts) : 0}"
-            >0</span
-          >
-        </button>
-
-        <button
-          type="button"
-          class="tab-btn report-tab"
-          data-tab="reports-tab"
-          onclick="openTabById('reports-tab')"
-        >
-          Post Reports
-          <span
-            class="badge"
-            th:text="${reportedPosts != null ? #lists.size(reportedPosts) : 0}"
-            >0</span
-          >
-        </button>
+    <div id="users-tab" class="tab-panel active">
+      <h3>Pending Account Approvals</h3>
+      <div th:if="${pendingUsers == null or #lists.isEmpty(pendingUsers)}" style="color: #64748b; font-style: italic; margin-top: 10px">
+        No pending account requests right now.
       </div>
-
-      <!-- TAB 1: Pending Account Requests -->
-      <div id="users-tab" class="tab-panel active">
-        <h3>Pending Account Approvals</h3>
-        <div
-          th:if="${pendingUsers == null or #lists.isEmpty(pendingUsers)}"
-          style="color: #64748b; font-style: italic; margin-top: 10px"
-        >
-          No pending account requests right now.
-        </div>
-
-        <table
-          th:if="${pendingUsers != null and !#lists.isEmpty(pendingUsers)}"
-          style="width: 100%; border-collapse: collapse; margin-top: 15px"
-        >
+      <div class="table-scroll" th:if="${pendingUsers != null and !#lists.isEmpty(pendingUsers)}">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px">
           <thead>
             <tr style="background: #f1f5f9; text-align: left">
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Username
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Email
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Assign Role & Action
-              </th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Username</th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Email</th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Assign Role & Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr
-              th:each="user : ${pendingUsers}"
-              style="border-bottom: 1px solid #e2e8f0"
-            >
+            <tr th:each="user : ${pendingUsers}" style="border-bottom: 1px solid #e2e8f0">
               <td style="padding: 10px" th:text="${user.username}">Username</td>
               <td style="padding: 10px" th:text="${user.email}">Email</td>
               <td style="padding: 10px">
-                <form
-                  th:action="@{/admin/users/approve/{id}(id=${user.id})}"
-                  method="POST"
-                  onsubmit="sessionStorage.setItem('activeAdminTab', 'approved-users-tab')"
-                  style="display: inline-flex; gap: 6px; align-items: center"
-                >
-                  <select
-                    name="role"
-                    style="
-                      padding: 5px;
-                      border-radius: 4px;
-                      border: 1px solid #cbd5e1;
-                      font-size: 0.85rem;
-                    "
-                  >
+                <form th:action="@{/admin/users/approve/{id}(id=${user.id})}" method="POST" onsubmit="sessionStorage.setItem('activeAdminTab', 'approved-users-tab')" style="display: inline-flex; gap: 6px; align-items: center">
+                  <select name="role" style="padding: 5px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem">
                     <option value="STUDENT">Student</option>
                     <option value="FACULTY">Faculty</option>
                     <option value="ADMIN">Admin</option>
                   </select>
-                  <button
-                    type="submit"
-                    style="
-                      background: #10b981;
-                      color: white;
-                      border: none;
-                      padding: 6px 12px;
-                      border-radius: 6px;
-                      cursor: pointer;
-                      font-weight: 600;
-                    "
-                  >
+                  <button type="submit" style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600">
                     Approve
                   </button>
                 </form>
-
-                <form
-                  th:action="@{/admin/users/cancel/{id}(id=${user.id})}"
-                  method="POST"
-                  style="display: inline; margin-left: 4px"
-                >
-                  <button
-                    type="submit"
-                    style="
-                      background: #ef4444;
-                      color: white;
-                      border: none;
-                      padding: 6px 12px;
-                      border-radius: 6px;
-                      cursor: pointer;
-                      font-weight: 600;
-                    "
-                  >
+                <form th:action="@{/admin/users/cancel/{id}(id=${user.id})}" method="POST" style="display: inline; margin-left: 4px">
+                  <button type="submit" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600">
                     Cancel
                   </button>
                 </form>
@@ -243,79 +127,35 @@
           </tbody>
         </table>
       </div>
+    </div>
 
-      <!-- TAB 2: Approved Registered Users -->
-      <div id="approved-users-tab" class="tab-panel">
-        <h3>Approved Registered Users</h3>
-        <div
-          th:if="${approvedUsers == null or #lists.isEmpty(approvedUsers)}"
-          style="color: #64748b; font-style: italic; margin-top: 10px"
-        >
-          No approved users found yet.
-        </div>
-
-        <table
-          th:if="${approvedUsers != null and !#lists.isEmpty(approvedUsers)}"
-          style="width: 100%; border-collapse: collapse; margin-top: 15px"
-        >
+    <div id="approved-users-tab" class="tab-panel">
+      <h3>Approved Registered Users</h3>
+      <div th:if="${approvedUsers == null or #lists.isEmpty(approvedUsers)}" style="color: #64748b; font-style: italic; margin-top: 10px">
+        No approved users found yet.
+      </div>
+      <div class="table-scroll" th:if="${approvedUsers != null and !#lists.isEmpty(approvedUsers)}">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px">
           <thead>
             <tr style="background: #f1f5f9; text-align: left">
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Username
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Email
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Student ID
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Role
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Action
-              </th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Username</th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Email</th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Student ID</th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Role</th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr
-              th:each="user : ${approvedUsers}"
-              style="border-bottom: 1px solid #e2e8f0"
-            >
+            <tr th:each="user : ${approvedUsers}" style="border-bottom: 1px solid #e2e8f0">
               <td style="padding: 10px" th:text="${user.username}">Username</td>
               <td style="padding: 10px" th:text="${user.email}">Email</td>
-              <td
-                style="padding: 10px"
-                th:text="${user.studentId != null ? user.studentId : '-'}"
-              >
-                -
+              <td style="padding: 10px" th:text="${user.studentId != null ? user.studentId : '-'}">-</td>
+              <td style="padding: 10px">
+                <span class="role-badge" th:text="${user.role != null ? user.role : 'STUDENT'}">STUDENT</span>
               </td>
               <td style="padding: 10px">
-                <span
-                  class="role-badge"
-                  th:text="${user.role != null ? user.role : 'STUDENT'}"
-                  >STUDENT</span
-                >
-              </td>
-              <td style="padding: 10px">
-                <form
-                  th:action="@{/admin/users/revoke/{id}(id=${user.id})}"
-                  method="POST"
-                  onsubmit="sessionStorage.setItem('activeAdminTab', 'approved-users-tab')"
-                  style="display: inline"
-                >
-                  <button
-                    type="submit"
-                    style="
-                      background: #ef4444;
-                      color: white;
-                      border: none;
-                      padding: 6px 12px;
-                      border-radius: 6px;
-                      cursor: pointer;
-                      font-weight: 600;
-                    "
-                  >
+                <form th:action="@{/admin/users/revoke/{id}(id=${user.id})}" method="POST" onsubmit="sessionStorage.setItem('activeAdminTab', 'approved-users-tab')" style="display: inline">
+                  <button type="submit" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600">
                     Revoke Access
                   </button>
                 </form>
@@ -324,80 +164,34 @@
           </tbody>
         </table>
       </div>
+    </div>
 
-      <!-- TAB 3: Pending Post Requests -->
-      <div id="posts-tab" class="tab-panel">
-        <h3>Pending Post Approvals</h3>
-        <div
-          th:if="${pendingPosts == null or #lists.isEmpty(pendingPosts)}"
-          style="color: #64748b; font-style: italic; margin-top: 10px"
-        >
-          No pending post requests right now.
-        </div>
-
-        <table
-          th:if="${pendingPosts != null and !#lists.isEmpty(pendingPosts)}"
-          style="width: 100%; border-collapse: collapse; margin-top: 15px"
-        >
+    <div id="posts-tab" class="tab-panel">
+      <h3>Pending Post Approvals</h3>
+      <div th:if="${pendingPosts == null or #lists.isEmpty(pendingPosts)}" style="color: #64748b; font-style: italic; margin-top: 10px">
+        No pending post requests right now.
+      </div>
+      <div class="table-scroll" th:if="${pendingPosts != null and !#lists.isEmpty(pendingPosts)}">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px">
           <thead>
             <tr style="background: #f1f5f9; text-align: left">
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Author
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Content
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">
-                Action
-              </th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Author</th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Content</th>
+              <th style="padding: 10px; border-bottom: 2px solid #cbd5e1">Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr
-              th:each="post : ${pendingPosts}"
-              style="border-bottom: 1px solid #e2e8f0"
-            >
+            <tr th:each="post : ${pendingPosts}" style="border-bottom: 1px solid #e2e8f0">
               <td style="padding: 10px" th:text="${post.authorAlias}">Author</td>
               <td style="padding: 10px" th:text="${post.content}">Content</td>
               <td style="padding: 10px">
-                <form
-                  th:action="@{/admin/posts/approve/{id}(id=${post.id})}"
-                  method="POST"
-                  style="display: inline"
-                >
-                  <button
-                    type="submit"
-                    style="
-                      background: #10b981;
-                      color: white;
-                      border: none;
-                      padding: 6px 12px;
-                      border-radius: 6px;
-                      cursor: pointer;
-                      font-weight: 600;
-                    "
-                  >
+                <form th:action="@{/admin/posts/approve/{id}(id=${post.id})}" method="POST" style="display: inline">
+                  <button type="submit" style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600">
                     Accept Post
                   </button>
                 </form>
-
-                <form
-                  th:action="@{/admin/posts/cancel/{id}(id=${post.id})}"
-                  method="POST"
-                  style="display: inline; margin-left: 4px"
-                >
-                  <button
-                    type="submit"
-                    style="
-                      background: #ef4444;
-                      color: white;
-                      border: none;
-                      padding: 6px 12px;
-                      border-radius: 6px;
-                      cursor: pointer;
-                      font-weight: 600;
-                    "
-                  >
+                <form th:action="@{/admin/posts/cancel/{id}(id=${post.id})}" method="POST" style="display: inline; margin-left: 4px">
+                  <button type="submit" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600">
                     Cancel
                   </button>
                 </form>
@@ -406,98 +200,40 @@
           </tbody>
         </table>
       </div>
+    </div>
 
-      <!-- TAB 4: Post Reports -->
-      <div id="reports-tab" class="tab-panel">
-        <h3>Reported Posts</h3>
-        <div
-          th:if="${reportedPosts == null or #lists.isEmpty(reportedPosts)}"
-          style="color: #64748b; font-style: italic; margin-top: 10px"
-        >
-          No reported posts to review right now.
-        </div>
-
-        <table
-          th:if="${reportedPosts != null and !#lists.isEmpty(reportedPosts)}"
-          style="width: 100%; border-collapse: collapse; margin-top: 15px"
-        >
+    <div id="reports-tab" class="tab-panel">
+      <h3>Reported Posts</h3>
+      <div th:if="${reportedPosts == null or #lists.isEmpty(reportedPosts)}" style="color: #64748b; font-style: italic; margin-top: 10px">
+        No reported posts to review right now.
+      </div>
+      <div class="table-scroll" th:if="${reportedPosts != null and !#lists.isEmpty(reportedPosts)}">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px">
           <thead>
             <tr style="background: #fef2f2; text-align: left">
-              <th style="padding: 10px; border-bottom: 2px solid #fecaca">
-                Author
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #fecaca">
-                Post Content
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #fecaca">
-                Report Reason / Count
-              </th>
-              <th style="padding: 10px; border-bottom: 2px solid #fecaca">
-                Action
-              </th>
+              <th style="padding: 10px; border-bottom: 2px solid #fecaca">Author</th>
+              <th style="padding: 10px; border-bottom: 2px solid #fecaca">Post Content</th>
+              <th style="padding: 10px; border-bottom: 2px solid #fecaca">Report Reason / Count</th>
+              <th style="padding: 10px; border-bottom: 2px solid #fecaca">Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr
-              th:each="post : ${reportedPosts}"
-              style="border-bottom: 1px solid #e2e8f0"
-            >
+            <tr th:each="post : ${reportedPosts}" style="border-bottom: 1px solid #e2e8f0">
               <td style="padding: 10px" th:text="${post.authorAlias}">Author</td>
               <td style="padding: 10px" th:text="${post.content}">Content</td>
               <td style="padding: 10px">
-                <span
-                  style="
-                    background: #fee2e2;
-                    color: #991b1b;
-                    padding: 3px 8px;
-                    border-radius: 4px;
-                    font-size: 0.85rem;
-                    font-weight: 600;
-                  "
-                  th:text="${post.reportReason != null ? post.reportReason : 'Flagged by user'}"
-                >
+                <span style="background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 600" th:text="${post.reportReason != null ? post.reportReason : 'Flagged by user'}">
                   Flagged
                 </span>
               </td>
               <td style="padding: 10px">
-                <form
-                  th:action="@{/admin/reports/dismiss/{id}(id=${post.id})}"
-                  method="POST"
-                  style="display: inline"
-                >
-                  <button
-                    type="submit"
-                    style="
-                      background: #64748b;
-                      color: white;
-                      border: none;
-                      padding: 6px 12px;
-                      border-radius: 6px;
-                      cursor: pointer;
-                      font-weight: 600;
-                    "
-                  >
+                <form th:action="@{/admin/reports/dismiss/{id}(id=${post.id})}" method="POST" style="display: inline">
+                  <button type="submit" style="background: #64748b; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600">
                     Dismiss Report
                   </button>
                 </form>
-
-                <form
-                  th:action="@{/admin/reports/delete/{id}(id=${post.id})}"
-                  method="POST"
-                  style="display: inline; margin-left: 4px"
-                >
-                  <button
-                    type="submit"
-                    style="
-                      background: #ef4444;
-                      color: white;
-                      border: none;
-                      padding: 6px 12px;
-                      border-radius: 6px;
-                      cursor: pointer;
-                      font-weight: 600;
-                    "
-                  >
+                <form th:action="@{/admin/reports/delete/{id}(id=${post.id})}" method="POST" style="display: inline; margin-left: 4px">
+                  <button type="submit" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600">
                     Delete Post
                   </button>
                 </form>
@@ -506,61 +242,37 @@
           </tbody>
         </table>
       </div>
-
-      <!-- Footer Navigation -->
-      <div style="margin-top: 30px; display: flex; gap: 10px">
-        <a
-          th:href="@{/AW}"
-          style="
-            background: #1e3a5f;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-          "
-          >Go to Wall Feed</a
-        >
-        <a
-          th:href="@{/logout}"
-          style="
-            background: #fee2e2;
-            color: #b91c1c;
-            padding: 10px 16px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-          "
-          >Log Out</a
-        >
-      </div>
     </div>
 
-    <script>
-      function openTabById(tabId) {
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-          panel.classList.remove("active");
-        });
+    <div class="admin-footer-actions">
+      <a th:href="@{/AW}" style="background: #1e3a5f; color: white; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600">Go to Wall Feed</a>
+      <a th:href="@{/logout}" style="background: #fee2e2; color: #b91c1c; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600">Log Out</a>
+    </div>
+  </div>
 
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
-          btn.classList.remove("active");
-        });
-
-        const panel = document.getElementById(tabId);
-        const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-        if (panel && btn) {
-          panel.classList.add("active");
-          btn.classList.add("active");
-          sessionStorage.setItem("activeAdminTab", tabId);
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", () => {
-        const savedTab = sessionStorage.getItem("activeAdminTab");
-        if (savedTab && document.getElementById(savedTab)) {
-          openTabById(savedTab);
-        }
+  <script>
+    function openTabById(tabId) {
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.remove("active");
       });
-    </script>
-  </body>
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.remove("active");
+      });
+      const panel = document.getElementById(tabId);
+      const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (panel && btn) {
+        panel.classList.add("active");
+        btn.classList.add("active");
+        sessionStorage.setItem("activeAdminTab", tabId);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedTab = sessionStorage.getItem("activeAdminTab");
+      if (savedTab && document.getElementById(savedTab)) {
+        openTabById(savedTab);
+      }
+    });
+  </script>
+</body>
 </html>
